@@ -1,10 +1,11 @@
 """Pre-launch gate (plan step 8/9). Exit code 1 = not ready to launch.
 
-Usage (repo root):  .venv\\Scripts\\python.exe -I tools\\launch_check.py
+Usage (repo root):  .venv\\Scripts\\python.exe -I tools\\launch_check.py [--phone-approved]
 
 Checks:
   1. No TODO-ES strings remain (the Spanish pages are not launched with one left in).
-  2. No forbidden phone number anywhere in the built site, and no active tel: link while the phone is on HOLD.
+  2. No forbidden phone number anywhere in the built site, and no active tel: link while the phone is on HOLD
+     (an active tel: link fails the check unless --phone-approved is passed).
   3. Lists every [CONFIRM AT LAUNCH] element still in the built pages, so each one is confirmed or removed on purpose.
   4. public_html/ matches a fresh build (nobody hand-edited the output).
 """
@@ -18,6 +19,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # SHA-256 of the 10-digit personal number the facts sheet forbids (the number itself is kept out of the repo).
+# The phone stays on HOLD until Josh confirms the DNA business line; only then pass --phone-approved.
+PHONE_APPROVED = "--phone-approved" in sys.argv[1:]
 FORBIDDEN_PHONE_SHA256 = "63576bf3062a3f0a2423e5c17fac087de13b116e43108aaf397bd605befcaf21"
 
 
@@ -38,14 +41,18 @@ def main() -> int:
                for run in re.findall(r"\d{10,11}", digits)):
             failures.append(f"forbidden phone number in {page.relative_to(ROOT)}")
         live = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-        if 'href="tel:' in live:
-            print(f"NOTE: active tel: link in {page.relative_to(ROOT)} (allowed only once Josh has set the DNA line)")
+        if 'href="tel:' in live and not PHONE_APPROVED:
+            failures.append(f"active tel: link in {page.relative_to(ROOT)} while the phone is on HOLD "
+                            "(run with --phone-approved once Josh has confirmed the DNA business line)")
 
     confirm = []
+    claims = ("Volvo", "new equipment", "tractos nuevos")  # [CONFIRM AT LAUNCH] wording, in page text and FAQ JSON-LD
     for page in pages:
-        n = page.read_text(encoding="utf-8").count("data-confirm-at-launch")
-        if n:
-            confirm.append(f"{page.relative_to(ROOT / 'public_html')} ({n})")
+        text = page.read_text(encoding="utf-8")
+        n = text.count("data-confirm-at-launch")
+        hits = sum(text.count(c) for c in claims)
+        if n or hits:
+            confirm.append(f"{page.relative_to(ROOT / 'public_html')} ({n} marked elements, {hits} claim mentions incl. JSON-LD)")
     if confirm:
         print("[CONFIRM AT LAUNCH] items still on the site (confirm the new Volvo tractors are delivered, or remove):")
         for c in confirm:

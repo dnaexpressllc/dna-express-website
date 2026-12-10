@@ -125,14 +125,19 @@
     update();
   });
   qsa("[data-ready-date]").forEach(function (input) {
-    function iso(d) {
+    // Same calendar as the server (El Paso, America/Denver): from today to today + 1 year.
+    function elPasoToday() {
+      try {
+        var s = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      } catch (err) { /* fall back to the device date */ }
+      var d = new Date();
       return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     }
-    var today = new Date();
-    // One day inside the server's limit (today + 1 year in El Paso time), so time zones never cause a rejection.
-    var max = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate() - 1);
-    input.min = iso(today);
-    input.max = iso(max);
+    var today = elPasoToday();
+    var md = today.slice(5) === "02-29" ? "02-28" : today.slice(5);
+    input.min = today;
+    input.max = (parseInt(today.slice(0, 4), 10) + 1) + "-" + md;
   });
 
   /* ------------------------------------------------------------------ 4. quote forms */
@@ -183,21 +188,44 @@
     var submitLabel = qs("[data-submit-label]", form);
     var submitText = submitLabel.textContent;
     var widgetId = null;
-    var prepared = null;
+    var widgetPromise = null;
+    var tokenPromise = null;
     var tokenAt = 0;
     // The server silently drops posts sent < 3 s after the token was issued (bot check), so never post earlier.
     var MIN_WAIT_MS = 3500;
+    // The server accepts a token for 2 hours; refresh well before that.
+    var TOKEN_MAX_AGE_MS = 110 * 60 * 1000;
+    var STEP_TIMEOUT_MS = 15000;
+    var POST_TIMEOUT_MS = 20000;
 
-    function fetchToken() {
-      return fetch("/api/token.php", { credentials: "same-origin", headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
-        .then(function (data) { tokenInput.value = data.t || ""; tokenAt = Date.now(); return data.k || ""; });
+    function withTimeout(promise, ms) {
+      return new Promise(function (resolve, reject) {
+        var timer = setTimeout(function () { reject(new Error("timeout")); }, ms);
+        promise.then(function (v) { clearTimeout(timer); resolve(v); }, function (err) { clearTimeout(timer); reject(err); });
+      });
     }
-    function prepare() {
-      if (prepared) return prepared;
-      prepared = fetchToken().then(function (sitekey) {
-        if (!sitekey) return null;
-        return loadTurnstile().then(function (ts) {
+    function delay(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+    // One owner for the form token: each refresh replaces tokenPromise; an older response never overwrites a newer one.
+    function refreshToken() {
+      var p = withTimeout(fetch("/api/token.php", { credentials: "same-origin", headers: { Accept: "application/json" } }), STEP_TIMEOUT_MS)
+        .then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
+        .then(function (data) {
+          if (tokenPromise === p) { tokenInput.value = data.t || ""; tokenAt = Date.now(); }
+          return data.k || "";
+        });
+      tokenPromise = p;
+      p.catch(function () { if (tokenPromise === p) tokenPromise = null; });
+      return p;
+    }
+    function currentToken() {
+      var p = tokenPromise || refreshToken();
+      return p.then(function (sitekey) { return tokenPromise && tokenPromise !== p ? currentToken() : sitekey; });
+    }
+    function ensureWidget(sitekey) {
+      if (!sitekey) return Promise.resolve(null);
+      if (!widgetPromise) {
+        widgetPromise = withTimeout(loadTurnstile(), STEP_TIMEOUT_MS).then(function (ts) {
           widgetId = ts.render(slot, {
             sitekey: sitekey,
             appearance: "interaction-only",
@@ -206,17 +234,20 @@
           });
           return widgetId;
         });
-      }).catch(function () { prepared = null; return null; });
-      return prepared;
+        widgetPromise.catch(function () { widgetPromise = null; });
+      }
+      return widgetPromise;
     }
+    function prepare() { return currentToken().then(ensureWidget); }
+    function warm() { prepare().catch(function () { /* the submit retries */ }); }
     // Start the token + bot check early: when the form comes near the screen, or on first focus.
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); prepare(); }
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); warm(); }
       }, { rootMargin: "400px 0px" });
       io.observe(form);
     }
-    form.addEventListener("focusin", prepare);
+    form.addEventListener("focusin", warm);
 
     function turnstileResponse(timeoutMs) {
       return new Promise(function (resolve) {
@@ -227,6 +258,13 @@
           waited += 250;
           setTimeout(poll, 250);
         })();
+      });
+    }
+    // Resolves once the newest token is at least MIN_WAIT_MS old (waits again if a newer token arrived meanwhile).
+    function sendableToken() {
+      return currentToken().then(function () {
+        var wait = MIN_WAIT_MS - (Date.now() - tokenAt);
+        return wait > 0 ? delay(wait).then(sendableToken) : null;
       });
     }
 
@@ -300,14 +338,16 @@
       if (on) { submit.setAttribute("aria-busy", "true"); submitLabel.textContent = form.getAttribute("data-msg-sending"); }
       else { submit.removeAttribute("aria-busy"); submitLabel.textContent = submitText; }
     }
-    function fail(kind) {
+    function showFailure(kind) {
       setSending(false);
       setMessage(errorBox, form.getAttribute(kind === "rate" ? "data-msg-rate" : "data-msg-failure"));
       errorBox.hidden = false;
+    }
+    function fail(kind) {
+      showFailure(kind);
       // Tokens are single use: get a fresh one and a fresh bot check for the next try.
-      prepared = null;
       if (widgetId !== null && window.turnstile) { try { window.turnstile.reset(widgetId); } catch (err) { /* ignore */ } }
-      fetchToken().catch(function () { /* the next submit retries */ });
+      refreshToken().catch(function () { /* the next submit retries */ });
     }
 
     form.addEventListener("submit", function (e) {
@@ -316,44 +356,41 @@
       var firstBad = validate();
       if (firstBad) { firstBad.focus(); return; }
       setSending(true);
-      var ready = (prepared || prepare()).then(function () {
-        return tokenInput.value ? null : fetchToken();
-      }).then(function () { return turnstileResponse(15000); });
-      ready.then(function (tsToken) {
+      if (!tokenInput.value || Date.now() - tokenAt > TOKEN_MAX_AGE_MS) refreshToken();
+      prepare().then(function () { return turnstileResponse(STEP_TIMEOUT_MS); }).then(function (tsToken) {
         if (!tsToken) {
           // The bot check is not finished (or could not load). Do not spend the form token or the hourly allowance.
-          setSending(false);
-          setMessage(errorBox, form.getAttribute("data-msg-failure"));
-          errorBox.hidden = false;
+          showFailure("failed");
           return null;
         }
-        var wait = Math.max(0, MIN_WAIT_MS - (Date.now() - tokenAt));
-        return new Promise(function (resolve) { setTimeout(function () { resolve(tsToken); }, wait); });
-      }).then(function (tsToken) {
-        if (!tsToken) return null;
-        var data = new URLSearchParams();
-        new FormData(form).forEach(function (value, key) {
-          if (typeof value !== "string") return;
-          // Line breaks are rejected by the server (security spec 2.2); notes become one line.
-          data.append(key, key === "notes" ? value.replace(/\s*[\r\n]+\s*/g, " ") : value);
-        });
-        if (tsToken) data.set("cf-turnstile-response", tsToken);
-        return fetch(form.getAttribute("action"), {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
-          body: data.toString()
-        });
-      }).then(function (r) {
-        if (!r) return null;
-        return r.json().catch(function () { return { ok: false, error: "failed" }; }).then(function (j) {
-          if (r.ok && j.ok) {
-            body.hidden = true;
-            successBox.hidden = false;
-            successBox.focus();
-          } else {
-            fail(j.error === "rate" || r.status === 429 ? "rate" : "failed");
-          }
+        return sendableToken().then(function () {
+          var data = new URLSearchParams();
+          new FormData(form).forEach(function (value, key) {
+            if (typeof value !== "string") return;
+            // Line breaks are rejected by the server (security spec 2.2); notes become one line.
+            data.append(key, key === "notes" ? value.replace(/\s*[\r\n]+\s*/g, " ") : value);
+          });
+          data.set("cf-turnstile-response", tsToken);
+          var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+          var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, POST_TIMEOUT_MS);
+          return withTimeout(fetch(form.getAttribute("action"), {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+            body: data.toString(),
+            signal: ctrl ? ctrl.signal : undefined
+          }).then(function (r) {
+            return r.json().catch(function () { return { ok: false, error: "failed" }; }).then(function (j) {
+              clearTimeout(timer);
+              if (r.ok && j.ok) {
+                body.hidden = true;
+                successBox.hidden = false;
+                successBox.focus();
+              } else {
+                fail(j.error === "rate" || r.status === 429 ? "rate" : "failed");
+              }
+            });
+          }), POST_TIMEOUT_MS + 1000);
         });
       }).catch(function () { fail("failed"); });
     });

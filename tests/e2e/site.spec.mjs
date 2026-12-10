@@ -70,7 +70,7 @@ test.describe("EN <-> ES toggle lands on the twin", () => {
         } else {
           await page.locator(".site-header__right > .lang").getByRole("link", { name: label, exact: true }).click();
         }
-        await expect(page).toHaveURL(new RegExp(to.replace(/\./g, "\\.") + "$"));
+        await expect.poll(() => new URL(page.url()).pathname).toBe(to);
         const alt = await page.locator(`link[rel=alternate][hreflang=${label.toLowerCase()}]`).count();
         if (!to.endsWith("404.html")) expect(alt).toBe(1);
       }

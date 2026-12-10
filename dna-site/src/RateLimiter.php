@@ -17,7 +17,9 @@ final class RateLimiter
             $buckets = Storage::readJson($file);
             foreach ($buckets as $second => $count) {
                 if (!is_int($second) || !is_int($count) || $count < 1) {
-                    throw new \RuntimeException('Invalid rate counter');
+                    error_log('DNA form handler: invalid rate counter reset.');
+                    $buckets = [];
+                    break;
                 }
                 if ($second <= $now - 3600) {
                     unset($buckets[$second]);
@@ -36,7 +38,8 @@ final class RateLimiter
             $state = Storage::readJson($file);
             if ($state !== [] && (!is_string($state['day'] ?? null)
                 || !is_int($state['count'] ?? null) || $state['count'] < 0)) {
-                throw new \RuntimeException('Invalid daily counter');
+                error_log('DNA form handler: invalid daily counter reset.');
+                $state = [];
             }
             $day = gmdate('Y-m-d');
             $count = ($state['day'] ?? null) === $day ? $state['count'] : 0;
@@ -48,10 +51,15 @@ final class RateLimiter
             }
             // A network call may have crossed midnight in UTC.
             $sentDay = gmdate('Y-m-d');
-            Storage::write($file, json_encode([
-                'day' => $sentDay,
-                'count' => ($sentDay === $day ? $count : 0) + 1,
-            ], JSON_THROW_ON_ERROR));
+            try {
+                Storage::write($file, json_encode([
+                    'day' => $sentDay,
+                    'count' => ($sentDay === $day ? $count : 0) + 1,
+                ], JSON_THROW_ON_ERROR));
+            } catch (\Throwable $exception) {
+                // Graph already accepted the mail: report success so the visitor does not send a duplicate.
+                error_log('DNA form handler: daily counter not updated after a sent message.');
+            }
             return 'sent';
         });
     }

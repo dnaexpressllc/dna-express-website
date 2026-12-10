@@ -39,9 +39,13 @@ final class FormToken
         return ['issued' => $issued, 'nonce' => $matches[2]];
     }
 
-    public function consume(string $nonce): bool
+    public function consume(string $nonce, int $issued): bool
     {
-        return $this->storage->locked('tokens/.lock', function () use ($nonce): bool {
+        return $this->storage->locked('tokens/.lock', function () use ($nonce, $issued): bool {
+            // The token may have expired while this request waited for the lock.
+            if (time() - $issued > $this->config->limit('token_ttl')) {
+                return false;
+            }
             $cutoff = time() - $this->config->limit('token_ttl');
             // Sweep expired nonces at most every 10 minutes, not on every request.
             $marker = $this->storage->path('tokens/.pruned');
@@ -62,9 +66,13 @@ final class FormToken
             if (is_file($this->storage->path($relative))) {
                 return false;
             }
-            $this->storage->locked($relative, static function ($file): void {
-                Storage::write($file, (string) time());
-            });
+            // Under tokens/.lock the marker's existence is the commit: write it in one call, remove it on failure.
+            $path = $this->storage->path($relative);
+            if (file_put_contents($path, (string) time()) === false) {
+                @unlink($path);
+                throw new \RuntimeException('Cannot record token use');
+            }
+            @chmod($path, 0600);
             return true;
         });
     }

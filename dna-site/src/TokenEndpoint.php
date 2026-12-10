@@ -14,8 +14,10 @@ final class TokenEndpoint
         }
         try {
             $config = Config::get();
-            $token = (new FormToken($config, new Storage($config->string('data_dir'))))->mint();
+            $storage = new Storage($config->string('data_dir'));
+            $token = (new FormToken($config, $storage))->mint();
             Response::json(200, ['t' => $token, 'k' => $config->string('turnstile_sitekey')]);
+            Housekeeping::run($config, $storage);
         } catch (\Throwable $exception) {
             error_log('DNA token endpoint: request failure.');
             Response::send(502, 'failed');

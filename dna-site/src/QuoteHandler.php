@@ -36,6 +36,7 @@ final class QuoteHandler
             }
         }
         Response::send($status, $error, $handler->language);
+        Housekeeping::run($handler->config, $handler->storage);
     }
 
     private function handle(): array
@@ -78,7 +79,7 @@ final class QuoteHandler
         if (time() - $token['issued'] < $this->config->limit('min_seconds')) {
             return $this->outcome(200, null, 'drop', 'too_fast');
         }
-        if (!$tokens->consume($token['nonce'])) {
+        if (!$tokens->consume($token['nonce'], $token['issued'])) {
             return $this->outcome(400, 'invalid', 'invalid', 'replay');
         }
         $validated = Validator::validate($fields);

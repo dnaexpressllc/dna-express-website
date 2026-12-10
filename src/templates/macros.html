@@ -205,7 +205,9 @@
     <summary><span>{{ t(item.q) }}</span><span class="faq__pm" aria-hidden="true">+</span></summary>
     <div class="faq__a"><p>
       {%- if item.get('a_confirm') -%}
-      <!-- [CONFIRM AT LAUNCH] Remove the next span if the new Volvo tractors are not delivered by launch, then reword this answer. -->
+      {#- [CONFIRM AT LAUNCH] Do not edit here: this answer AND the FAQ schema (JSON-LD) both come from the
+          "a_confirm" / "a_after" entry in src/content/en.json and es.json. If the tractors are not delivered, replace
+          that entry with an approved "a" answer there and rebuild. tools/launch_check.py lists every remaining claim. -#}
       <span data-confirm-at-launch>{{ t(item.a_confirm) }}</span>{{ t(item.a_after) }}
       {%- else -%}{{ rich(item.a) }}{%- endif -%}
     </p></div>

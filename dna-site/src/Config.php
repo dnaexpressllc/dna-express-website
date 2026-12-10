@@ -41,6 +41,11 @@ final class Config
         }
         foreach (['login_base', 'graph_base'] as $key) {
             self::checkUrl($this->mail($key));
+            // Paths are appended to these bases, so a query string or fragment would swallow the endpoint path.
+            $parts = parse_url($this->mail($key));
+            if (isset($parts['query']) || isset($parts['fragment'])) {
+                throw new \RuntimeException('Invalid service base URL');
+            }
         }
         if (!is_array($values['limits'])) {
             throw new \RuntimeException('Invalid limit configuration');
@@ -50,6 +55,10 @@ final class Config
             if (!is_int($limit) || $limit < ($key === 'token_ttl' ? 1 : 0)) {
                 throw new \RuntimeException('Invalid limit configuration');
             }
+        }
+        // A token must be able to pass the "too fast" check before it expires, or every visitor is silently dropped.
+        if ($values['limits']['min_seconds'] >= $values['limits']['token_ttl']) {
+            throw new \RuntimeException('Invalid limit configuration');
         }
     }
 

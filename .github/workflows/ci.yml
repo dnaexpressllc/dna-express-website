@@ -26,7 +26,9 @@ jobs:
       - name: Build is reproducible (public_html/ matches the committed output)
         run: |
           python -I build/build.py
-          git diff --stat --exit-code -- public_html dna-site/generated
+          # Fails on modified AND untracked generated files.
+          changes="$(git status --porcelain --untracked-files=all -- public_html dna-site/generated)"
+          if [ -n "$changes" ]; then echo "public_html/ is not the committed build:"; echo "$changes"; exit 1; fi
 
       - name: Apache 2.4 + PHP 8.2 (the host's PHP floor)
         run: |

@@ -1,6 +1,6 @@
 """Security tests 1-8 (SECURITY_REQUIREMENTS_QUOTE_FORM.md section 5) and the form states, against the real PHP handler.
 
-Run:  .venv\\Scripts\\python.exe -I -m unittest tests.handler.test_handler -v
+Run:  .venv\\Scripts\\python.exe -I tests\\handler\\test_handler.py -v
 (PHP_BIN env var selects the PHP binary; default C:\\dev\\_tools\\php84\\php.exe or php on PATH.)
 """
 from __future__ import annotations
@@ -158,6 +158,17 @@ class TestStates(Base):
         status, headers, _ = self.h.request("POST", "/api/token.php", b"")
         self.assertEqual(status, 405)
 
+    def test_half_written_runtime_files_do_not_break_quotes(self):
+        # e.g. a disk-full during a write left truncated JSON behind
+        for rel in ("rates/site_day.json", "graph_token.json"):
+            with self.subTest(file=rel):
+                self.h.reset()
+                path = self.h.data_dir / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('{"day":"', encoding="utf-8")
+                self.assert_json(self.send(short_fields(self.h.get_token())), 200, True)
+                self.assertEqual(len(self.messages()), 1)
+
     def test_token_single_use(self):
         t = self.h.get_token()
         self.assert_json(self.send(short_fields(t)), 200, True)
@@ -311,6 +322,14 @@ class TestServiceUrlsMustBeHttps(unittest.TestCase):
                 code, _, body = h.post(short_fields("x"))
                 self.assertEqual(code, 502, body)
                 self.assertEqual(h.state.messages, [])
+
+    def test_other_bad_configs_fail_closed(self):
+        for overrides in ({"mail.graph_base": "https://graph.microsoft.com/?mode=prod"},
+                          {"mail.login_base": "https://login.microsoftonline.com/#x"},
+                          {"limits": {"per_ip_hour": 5, "site_day": 50, "min_seconds": 7200, "token_ttl": 7200}}):
+            with self.subTest(overrides=overrides), Harness(overrides=overrides) as h:
+                status, _, body = h.request("GET", "/api/token.php", headers={"Accept": "application/json"})
+                self.assertEqual(status, 502, body)
 
     def test_https_service_url_is_accepted(self):
         with Harness(overrides={"mail.graph_base": "https://graph.microsoft.com"}) as h:
