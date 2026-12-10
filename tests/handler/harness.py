@@ -114,7 +114,7 @@ class Harness:
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="dna-handler-"))
         self.data_dir = self.tmp / "var"
         self.mock_port = free_port()
-        self.php_port = free_port()
+        self.php_port = int(os.environ.get("DNA_PHP_PORT") or 0) or free_port()
         self.base = f"http://127.0.0.1:{self.php_port}"
         self.origin = self.base
         self.limits = {"per_ip_hour": per_ip_hour, "site_day": site_day, "min_seconds": min_seconds, "token_ttl": 7200}
@@ -256,6 +256,12 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "serve":
                         h.state.turnstile_success = q["turnstile"][0] == "1"
                     if "reset" in q:
                         h.reset()
+                    if "sitekey" in q:
+                        # PHP re-reads config.json on every request, so this switches the Turnstile key live.
+                        cfg_path = h.tmp / "config.json"
+                        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+                        cfg["turnstile_sitekey"] = q["sitekey"][0]
+                        cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
                     data = b"{}"
                 else:
                     data = b"{}"

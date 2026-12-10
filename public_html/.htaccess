@@ -1,0 +1,80 @@
+# DNA Express — Apache config for the web root (GoDaddy Web Hosting Deluxe, cPanel).
+# Security spec section 3. Do not add php_flag / php_value lines: on PHP-FPM hosts they cause a 500 error.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ServerSignature Off
+AddDefaultCharset utf-8
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg
+</IfModule>
+
+# ------------------------------------------------------------------ redirects
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # drivednaexpress.com -> the Drive page (backup for the GoDaddy domain forward set in step 8).
+  RewriteCond %{HTTP_HOST} ^(www\.)?drivednaexpress\.com$ [NC]
+  RewriteRule ^ https://dnaexpressllc.com/drive/ [R=301,L]
+
+  # HTTP -> HTTPS and www -> apex (only for the real domain, so local tests on other hosts still work).
+  RewriteCond %{HTTP_HOST} ^(www\.)?dnaexpressllc\.com$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://dnaexpressllc.com%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+# ------------------------------------------------------------------ block what must never be served
+# Dotfiles and dot-folders (.git, .env, .htaccess, ...) answer 404. /.well-known/ stays open for SSL validation.
+RedirectMatch 404 "(^|/)\.(?!well-known/)"
+# Backups, editor leftovers, config and data formats this site never serves.
+<FilesMatch "(?i)(\.(bak|backup|old|orig|save|swp|swo|tmp|dist|example|log|sql|sqlite|ini|conf|cfg|sh|md|json|jsonl|lock|ya?ml|env|phps|py|zip|tar|gz|7z)|~|#)$">
+  Require all denied
+</FilesMatch>
+# The only PHP files that may run are the two form endpoints.
+<FilesMatch "\.(php|phtml|phar)$">
+  Require all denied
+</FilesMatch>
+<If "%{REQUEST_URI} =~ m#^/api/(quote|token)\.php$#">
+  Require all granted
+</If>
+
+# ------------------------------------------------------------------ errors
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+<If "%{REQUEST_URI} =~ m#^/es(/|$)#">
+  ErrorDocument 403 /es/404.html
+  ErrorDocument 404 /es/404.html
+</If>
+
+# ------------------------------------------------------------------ security headers
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  # HSTS: 1 year, only on HTTPS responses.
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+
+  # Caching: assets carry ?v=<hash>, so they can be cached for a year; HTML is always revalidated.
+  <FilesMatch "\.(css|js|woff2|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|webmanifest|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/manifest+json text/xml application/xml text/plain
+</IfModule>

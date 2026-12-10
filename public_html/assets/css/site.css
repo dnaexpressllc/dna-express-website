@@ -2,13 +2,13 @@
    No inline styles anywhere (CSP style-src 'self'). No gradients except the brand lane line. */
 
 /* ---------------------------------------------------------------- fonts (self-hosted WOFF2 subsets, OFL) */
-@font-face { font-family: "Barlow"; src: url("../fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Barlow"; src: url("../fonts/barlow-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Barlow"; src: url("../fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Barlow"; src: url("../fonts/barlow-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
-@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-400.woff2?v=891d4ece83") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-500.woff2?v=2c1a40aec7") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-600.woff2?v=fc12c95735") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-700.woff2?v=30accee6cc") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2?v=060d41a64a") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700-italic.woff2?v=6d62cfb309") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-800-italic.woff2?v=0383e4ace3") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
 /* Metric-matched fallbacks so the swap does not move the layout (computed from the TTFs vs Arial). */
 @font-face { font-family: "Barlow Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto"); size-adjust: 91.8%; ascent-override: 109%; descent-override: 21.8%; line-gap-override: 0%; }
 @font-face { font-family: "Barlow Condensed Fallback"; src: local("Arial Bold Italic"), local("Arial-BoldItalicMT"), local("Arial"); font-weight: 700 800; font-style: italic; size-adjust: 72.3%; ascent-override: 138.4%; descent-override: 27.7%; line-gap-override: 0%; }
@@ -134,7 +134,7 @@ main:focus { outline: none; }
 /* ---------------------------------------------------------------- header */
 .site-header { position: relative; z-index: 20; background: var(--white); border-bottom: 1px solid var(--hairline); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 14px; padding-bottom: 14px; }
-.site-header__logo { display: block; line-height: 0; flex: none; }
+.site-header__logo { display: flex; align-items: center; min-height: 44px; line-height: 0; flex: none; }
 .site-header__logo img { height: 52px; width: auto; }
 .site-header__right { display: flex; align-items: center; gap: 12px 32px; }
 .nav { display: flex; gap: 28px; font-size: 17px; font-weight: 600; }
@@ -185,7 +185,7 @@ main:focus { outline: none; }
 .verify { background: var(--asphalt-light); border-bottom: 1px solid var(--hairline); }
 .verify__inner { padding-top: 18px; padding-bottom: 18px; font-size: 17px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .verify__text { color: var(--text-2); }
-.verify__link, .more { display: inline-flex; align-items: center; gap: 6px; padding: 10px 0; font-weight: 700; color: var(--red); }
+.verify__link, .more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--red); }
 .verify__link:hover, .more:hover { color: var(--ink); }
 .more { align-self: flex-start; font-size: 17px; }
 .verify-block { background: var(--asphalt-light); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
@@ -432,11 +432,19 @@ main:focus { outline: none; }
   :lang(es) .hero--home .h-hero { font-size: 40px; }
   :lang(es) .hero--home .hero__sub { font-size: 22px; }
   :lang(es) .hero--home .hero__lead { font-size: 16px; }
+  /* The rest of the Spanish phone tuning, as drawn on the Inicio / Operadores artboards. */
+  :lang(es) .hero--home .hero__inner { padding-top: 28px; gap: 14px; }
+  :lang(es) .hero--home .hero__lead, :lang(es) .hero--drive .hero__lead { line-height: 1.55; }
+  :lang(es) .hero--home .chooser { margin-top: 6px; }
+  :lang(es) .hero--home .btn--chooser { font-size: 25px; }
+  :lang(es) .hero--drive .hero__inner { padding-top: 28px; }
+  :lang(es) .hero--drive .h-drive { font-size: 40px; }
+  :lang(es) .hero--drive .hero__lead { font-size: 16px; }
   .road { height: 40px; }
   .road__line { height: 3px; background-image: repeating-linear-gradient(90deg, var(--white) 0 30px, transparent 30px 52px); }
   .verify__inner { display: block; padding-top: 14px; padding-bottom: 14px; font-size: 16px; line-height: 1.55; }
   .verify__inner b, .verify__text { display: block; }
-  .verify__link { padding: 10px 0 4px; }
+  .verify__link { padding: 10px 0 4px; min-height: 44px; }
   .h2, .h2--40, .h2--36, .band--drive .h2--band { font-size: 36px; }
   .h2--band { font-size: 38px; }
   .h-card, .page-ship .h-card { font-size: 26px; }

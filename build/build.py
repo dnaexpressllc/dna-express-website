@@ -105,12 +105,20 @@ class Builder:
             shutil.rmtree(OUT)
         OUT.mkdir()
         static = SRC / "static"
-        for sub, dest in (("css", "assets/css"), ("js", "assets/js"), ("fonts", "assets/fonts"), ("img", "assets/img")):
+        for sub in ("fonts", "img", "js"):
             for f in sorted((static / sub).iterdir()):
-                target = OUT / dest / f.name
+                target = OUT / "assets" / sub / f.name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(f, target)
                 self.assets[f"{sub}/{f.name}"] = file_hash(f)
+        # CSS: version the font URLs too, so they match the <link rel=preload> URLs exactly (no double download).
+        css_src = (static / "css" / "site.css").read_text(encoding="utf-8")
+        css = re.sub(r'url\("\.\./fonts/([^"?]+)"\)',
+                     lambda mo: f'url("../fonts/{mo.group(1)}?v={self.assets["fonts/" + mo.group(1)]}")', css_src)
+        target = OUT / "assets" / "css" / "site.css"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(css, encoding="utf-8", newline="\n")
+        self.assets["css/site.css"] = hashlib.sha256(css.encode("utf-8")).hexdigest()[:10]
         for f in sorted((static / "icons").iterdir()):
             shutil.copyfile(f, OUT / f.name)
         root = SRC / "root"
