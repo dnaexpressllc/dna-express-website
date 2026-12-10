@@ -10,12 +10,15 @@ Checks:
 """
 from __future__ import annotations
 
+import hashlib
 import pathlib
 import re
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# SHA-256 of the 10-digit personal number the facts sheet forbids (the number itself is kept out of the repo).
+FORBIDDEN_PHONE_SHA256 = "63576bf3062a3f0a2423e5c17fac087de13b116e43108aaf397bd605befcaf21"
 
 
 def main() -> int:
@@ -30,7 +33,9 @@ def main() -> int:
     pages = sorted((ROOT / "public_html").rglob("*.html"))
     for page in pages:
         text = page.read_text(encoding="utf-8")
-        if re.search(r"549[\s.\-)]*6766", text):
+        digits = re.sub(r"[\s().+\-]", "", text)
+        if any(hashlib.sha256(run[-10:].encode()).hexdigest() == FORBIDDEN_PHONE_SHA256
+               for run in re.findall(r"\d{10,11}", digits)):
             failures.append(f"forbidden phone number in {page.relative_to(ROOT)}")
         live = re.sub(r"<!--.*?-->", "", text, flags=re.S)
         if 'href="tel:' in live:

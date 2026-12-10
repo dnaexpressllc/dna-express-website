@@ -2,6 +2,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+const FORBIDDEN_PHONE_SHA256 = "63576bf3062a3f0a2423e5c17fac087de13b116e43108aaf397bd605befcaf21";
 import { TWINS, PAGES, INTELLIAPP, SAFER, hardenPage, isPhone } from "./helpers.mjs";
 
 test.describe("every page", () => {
@@ -39,8 +41,12 @@ test.describe("every page", () => {
           expect(html.includes(`id="${hash}"`), `#${hash} missing on ${p}`).toBeTruthy();
         }
       }
-      // nothing on the page claims a phone number
-      expect(await page.content()).not.toMatch(/549-6766|5496766/);
+      // the forbidden personal number (kept out of the repo as a SHA-256 hash) is nowhere on the page
+      const digitRuns = (await page.content()).replace(/[\s().+-]/g, "").match(/\d{10,11}/g) || [];
+      for (const run of digitRuns) {
+        const h = createHash("sha256").update(run.slice(-10)).digest("hex");
+        expect(h, "forbidden phone number on page").not.toBe(FORBIDDEN_PHONE_SHA256);
+      }
 
       const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
       const bad = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
