@@ -154,7 +154,8 @@ class TestStates(Base):
         status, headers, body = self.h.request("GET", "/api/token.php")
         self.assertEqual(status, 200)
         self.assertIn("no-store", headers.get("Cache-Control", ""))
-        self.assertEqual(set(json.loads(body)), {"t", "k"})
+        self.assertEqual(set(json.loads(body)), {"t", "k", "w"})
+        self.assertEqual(json.loads(body)["w"], self.h.limits["min_seconds"])
         status, headers, _ = self.h.request("POST", "/api/token.php", b"")
         self.assertEqual(status, 405)
 
@@ -335,6 +336,35 @@ class TestServiceUrlsMustBeHttps(unittest.TestCase):
         with Harness(overrides={"mail.graph_base": "https://graph.microsoft.com"}) as h:
             status, _, body = h.request("GET", "/api/token.php")
             self.assertEqual(status, 200, body)
+
+
+class TestHousekeepingCron(unittest.TestCase):
+    """dna-site/housekeeping.php (hourly cron) deletes idle rate files and logs older than 30 days."""
+
+    def test_cron_script_prunes(self):
+        import os
+        import subprocess
+        from harness import PHP, ROOT
+        with Harness() as h:
+            rates = h.data_dir / "rates"
+            logs = h.data_dir / "logs"
+            rates.mkdir(parents=True)
+            logs.mkdir(parents=True)
+            old_rate = rates / ("ip-" + "a" * 64 + ".json")
+            new_rate = rates / ("ip-" + "b" * 64 + ".json")
+            old_log = logs / "2020-01-01.jsonl"
+            today_log = logs / (time.strftime("%Y-%m-%d", time.gmtime()) + ".jsonl")
+            for f in (old_rate, new_rate, old_log, today_log):
+                f.write_text("{}", encoding="utf-8")
+            two_hours_ago = time.time() - 7200
+            os.utime(old_rate, (two_hours_ago, two_hours_ago))
+            env = dict(os.environ, DNA_SITE_CONFIG=str(h.tmp / "config.php"))
+            r = subprocess.run([PHP, str(ROOT / "dna-site" / "housekeeping.php")], env=env, capture_output=True, text=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertFalse(old_rate.exists())
+            self.assertTrue(new_rate.exists())
+            self.assertFalse(old_log.exists())
+            self.assertTrue(today_log.exists())
 
 
 class TestTooFast(Base):

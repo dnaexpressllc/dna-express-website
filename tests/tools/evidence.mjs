@@ -1,5 +1,5 @@
 // Turns the raw test outputs in .reports/ into short markdown evidence files in .reports/evidence/.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, statSync, rmSync } from "node:fs";
 
 const out = ".reports/evidence";
 mkdirSync(out, { recursive: true });
@@ -40,8 +40,19 @@ writeFileSync(`${out}/LIGHTHOUSE.md`, ["# Lighthouse (mobile) results", "", `Gen
   ...lh.pages.map((p) => `| ${p.page} | ${p.performance} | ${p.accessibility} | ${p["best-practices"]} | ${p.seo} | ${p.LCP_ms} | ${p.CLS} | ${p.TBT_ms} |`),
   "", `Minimum across all pages: ${Math.min(...lh.pages.flatMap((p) => [p.performance, p.accessibility, p["best-practices"], p.seo]))}. Target ≥ 95.`, ""].join("\n"));
 
-// Fold
-if (existsSync(".reports/fold.json")) {
+// Fold: publish only measurements from THIS run, and only if the fold test passed in it.
+let foldPassed = false;
+(function walk(s) {
+  for (const sp of s.specs || []) for (const t of sp.tests) {
+    if (sp.title.startsWith("fold check") && t.projectName === "phone-390") foldPassed = t.status === "expected";
+  }
+  for (const c of s.suites || []) walk(c);
+})({ suites: e2e.suites });
+const foldFresh = existsSync(".reports/fold.json") && statSync(".reports/fold.json").mtimeMs >= Date.parse(e2e.stats.startTime);
+if (!(foldPassed && foldFresh)) {
+  rmSync(`${out}/FOLD_CHECK.md`, { force: true });
+  console.log(`FOLD_CHECK not written: fold test passed=${foldPassed}, measurements from this run=${foldFresh}`);
+} else {
   const f = JSON.parse(readFileSync(".reports/fold.json", "utf8"));
   writeFileSync(`${out}/FOLD_CHECK.md`, ["# Fold check (390 × 844)", "", `Generated ${stamp} by tests/e2e/site.spec.mjs ("fold check"). Fonts loaded before measuring.`, "",
     "| Page | Measured (px) | Design (spec §5) | Visible without scrolling |", "|---|---|---|---|",

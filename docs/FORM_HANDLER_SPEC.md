@@ -47,7 +47,7 @@ The recipient is a **code constant**: `sales@dnaexpressllc.com`. It is never rea
 
 - Method must be GET (else 405, `Allow: GET`).
 - Response `200`, `Content-Type: application/json`, `Cache-Control: no-store`:
-  `{"t":"<token>","k":"<turnstile site key>"}`
+  `{"t":"<token>","k":"<turnstile site key>","w":<min_seconds>}` (the page waits `w` seconds plus a margin before posting)
 - Token = `base64url(issued_at_unix "." random_16_bytes_hex) "." base64url(HMAC-SHA256(hmac_key, payload))`.
 
 ## `POST /api/quote.php`

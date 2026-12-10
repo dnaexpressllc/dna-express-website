@@ -38,7 +38,7 @@ class TestBlockedFiles(unittest.TestCase):
         "/.git/config", "/.git/HEAD", "/.env", "/.htaccess", "/api/.htaccess", "/.DS_Store",
         "/index.html.bak", "/index.html~", "/backup.zip", "/notes.md", "/config.php", "/test.php",
         "/api/config.php", "/api/quote.php.bak", "/api/quote.phps", "/dna-site/config.php",
-        "/dna-site/config.example.php", "/README.md", "/package.json", "/composer.json", "/.well-known/../.env",
+        "/dna-site/config.example.php", "/dna-site/housekeeping.php", "/README.md", "/package.json", "/composer.json", "/.well-known/../.env",
         "/assets/fonts/OFL.txt.bak", "/empty-folder/", "/test.PHP", "/test.php.txt", "/test.php5", "/api/QUOTE.PHP",
     ]
 

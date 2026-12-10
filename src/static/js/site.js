@@ -124,20 +124,25 @@
     ta.addEventListener("input", update);
     update();
   });
-  qsa("[data-ready-date]").forEach(function (input) {
-    // Same calendar as the server (El Paso, America/Denver): from today to today + 1 year.
-    function elPasoToday() {
-      try {
-        var s = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      } catch (err) { /* fall back to the device date */ }
-      var d = new Date();
-      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-    }
+  // Same calendar as the server (El Paso, America/Denver): from today to today + 1 year (PHP modify('+1 year'),
+  // so Feb 29 + 1 year = Mar 1). Recomputed on focus and before every submit, so an open tab never keeps stale limits.
+  function elPasoToday() {
+    try {
+      var s = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (err) { /* fall back to the device date */ }
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function setReadyBounds(input) {
     var today = elPasoToday();
-    var md = today.slice(5) === "02-29" ? "02-28" : today.slice(5);
+    var md = today.slice(5);
     input.min = today;
-    input.max = (parseInt(today.slice(0, 4), 10) + 1) + "-" + md;
+    input.max = (parseInt(today.slice(0, 4), 10) + 1) + "-" + (md === "02-29" ? "03-01" : md);
+  }
+  qsa("[data-ready-date]").forEach(function (input) {
+    setReadyBounds(input);
+    input.addEventListener("focus", function () { setReadyBounds(input); });
   });
 
   /* ------------------------------------------------------------------ 4. quote forms */
@@ -191,12 +196,17 @@
     var widgetPromise = null;
     var tokenPromise = null;
     var tokenAt = 0;
-    // The server silently drops posts sent < 3 s after the token was issued (bot check), so never post earlier.
-    var MIN_WAIT_MS = 3500;
+    var tokenPending = false;
+    // The server silently drops posts sent sooner than its min_seconds after the token was issued (bot check).
+    // token.php returns that value as "w"; wait it out plus a margin. 3.5 s until the first token arrives.
+    var minWaitMs = 3500;
     // The server accepts a token for 2 hours; refresh well before that.
     var TOKEN_MAX_AGE_MS = 110 * 60 * 1000;
     var STEP_TIMEOUT_MS = 15000;
-    var POST_TIMEOUT_MS = 20000;
+    // Longer than the server's worst case (lock wait + Turnstile + Microsoft login + Graph, each time-limited),
+    // so a slow-but-successful send is never shown as a failure (which could lead to a duplicate retry).
+    var POST_TIMEOUT_MS = 60000;
+    var attemptSeq = 0;
 
     function withTimeout(promise, ms) {
       return new Promise(function (resolve, reject) {
@@ -211,11 +221,17 @@
       var p = withTimeout(fetch("/api/token.php", { credentials: "same-origin", headers: { Accept: "application/json" } }), STEP_TIMEOUT_MS)
         .then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
         .then(function (data) {
-          if (tokenPromise === p) { tokenInput.value = data.t || ""; tokenAt = Date.now(); }
+          if (tokenPromise === p) {
+            tokenInput.value = data.t || "";
+            tokenAt = Date.now();
+            if (typeof data.w === "number" && data.w >= 0) minWaitMs = data.w * 1000 + 500;
+            tokenPending = false;
+          }
           return data.k || "";
         });
       tokenPromise = p;
-      p.catch(function () { if (tokenPromise === p) tokenPromise = null; });
+      tokenPending = true;
+      p.catch(function () { if (tokenPromise === p) { tokenPromise = null; tokenPending = false; } });
       return p;
     }
     function currentToken() {
@@ -260,10 +276,11 @@
         })();
       });
     }
-    // Resolves once the newest token is at least MIN_WAIT_MS old (waits again if a newer token arrived meanwhile).
+    // Resolves once the newest token is old enough for the server and not too old (e.g. after the device slept).
     function sendableToken() {
       return currentToken().then(function () {
-        var wait = MIN_WAIT_MS - (Date.now() - tokenAt);
+        if (Date.now() - tokenAt > TOKEN_MAX_AGE_MS) { refreshToken(); return sendableToken(); }
+        var wait = minWaitMs - (Date.now() - tokenAt);
         return wait > 0 ? delay(wait).then(sendableToken) : null;
       });
     }
@@ -290,6 +307,7 @@
     }
     function validate() {
       var firstBad = null;
+      qsa("[data-ready-date]", form).forEach(setReadyBounds);
       qsa("input[required]:not([type='radio']):not([type='hidden'])", form).forEach(function (input) {
         var v = input.value.trim();
         var max = parseInt(input.getAttribute("maxlength"), 10) || 1000;
@@ -356,11 +374,16 @@
       var firstBad = validate();
       if (firstBad) { firstBad.focus(); return; }
       setSending(true);
-      if (!tokenInput.value || Date.now() - tokenAt > TOKEN_MAX_AGE_MS) refreshToken();
+      // Only one outcome per attempt; a late callback from an earlier attempt or after a timeout changes nothing.
+      var attempt = ++attemptSeq;
+      var done = false;
+      function finish(fn) { if (done || attempt !== attemptSeq) return; done = true; fn(); }
+      // Join a token request already in flight; replace only a missing or too-old token.
+      if (!tokenPending && (!tokenInput.value || Date.now() - tokenAt > TOKEN_MAX_AGE_MS)) refreshToken();
       prepare().then(function () { return turnstileResponse(STEP_TIMEOUT_MS); }).then(function (tsToken) {
         if (!tsToken) {
           // The bot check is not finished (or could not load). Do not spend the form token or the hourly allowance.
-          showFailure("failed");
+          finish(function () { showFailure("failed"); });
           return null;
         }
         return sendableToken().then(function () {
@@ -382,17 +405,19 @@
           }).then(function (r) {
             return r.json().catch(function () { return { ok: false, error: "failed" }; }).then(function (j) {
               clearTimeout(timer);
-              if (r.ok && j.ok) {
-                body.hidden = true;
-                successBox.hidden = false;
-                successBox.focus();
-              } else {
-                fail(j.error === "rate" || r.status === 429 ? "rate" : "failed");
-              }
+              finish(function () {
+                if (r.ok && j.ok) {
+                  body.hidden = true;
+                  successBox.hidden = false;
+                  successBox.focus();
+                } else {
+                  fail(j.error === "rate" || r.status === 429 ? "rate" : "failed");
+                }
+              });
             });
           }), POST_TIMEOUT_MS + 1000);
         });
-      }).catch(function () { fail("failed"); });
+      }).catch(function () { finish(function () { fail("failed"); }); });
     });
   });
 })();

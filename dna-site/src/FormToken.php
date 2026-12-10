@@ -68,7 +68,8 @@ final class FormToken
             }
             // Under tokens/.lock the marker's existence is the commit: write it in one call, remove it on failure.
             $path = $this->storage->path($relative);
-            if (file_put_contents($path, (string) time()) === false) {
+            // "@": the bootstrap turns warnings into exceptions, which would skip the cleanup below.
+            if (@file_put_contents($path, (string) time()) === false) {
                 @unlink($path);
                 throw new \RuntimeException('Cannot record token use');
             }

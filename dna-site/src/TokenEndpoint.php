@@ -16,7 +16,8 @@ final class TokenEndpoint
             $config = Config::get();
             $storage = new Storage($config->string('data_dir'));
             $token = (new FormToken($config, $storage))->mint();
-            Response::json(200, ['t' => $token, 'k' => $config->string('turnstile_sitekey')]);
+            // "w" = the server's minimum seconds between issue and submit, so the page waits exactly that long.
+            Response::json(200, ['t' => $token, 'k' => $config->string('turnstile_sitekey'), 'w' => $config->limit('min_seconds')]);
             Housekeeping::run($config, $storage);
         } catch (\Throwable $exception) {
             error_log('DNA token endpoint: request failure.');
