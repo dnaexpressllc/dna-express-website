@@ -58,7 +58,7 @@ jobs:
           sudo mkdir -p .git empty-folder
           echo "[core]" | sudo tee .git/config .git/HEAD > /dev/null
           echo "SECRET=1" | sudo tee .env > /dev/null
-          for f in index.html.bak 'index.html~' backup.zip notes.md config.php test.php api/config.php api/quote.php.bak api/quote.phps assets/fonts/OFL.txt.bak .DS_Store; do
+          for f in index.html.bak 'index.html~' backup.zip notes.md config.php test.php api/config.php api/quote.php.bak api/quote.phps assets/fonts/OFL.txt.bak .DS_Store test.PHP test.php.txt test.php5 api/QUOTE.PHP; do
             echo "<?php echo 'hmac_key';" | sudo tee "$f" > /dev/null
           done
           sudo chown -R www-data:www-data /srv/dna

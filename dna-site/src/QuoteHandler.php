@@ -65,6 +65,11 @@ final class QuoteHandler
         if (is_string($website) && $website !== '') {
             return $this->outcome(200, null, 'drop', 'honeypot');
         }
+        // Count every POST per IP before any token or nonce work, so a flood cannot grow nonce storage.
+        $limits = new RateLimiter($this->config, $this->storage);
+        if (!$limits->countIp($this->ip)) {
+            return $this->outcome(429, 'rate', 'rate', 'ip_limit');
+        }
         $tokens = new FormToken($this->config, $this->storage);
         $token = $tokens->verify($fields['t'] ?? null);
         if ($token === null) {
@@ -75,10 +80,6 @@ final class QuoteHandler
         }
         if (!$tokens->consume($token['nonce'])) {
             return $this->outcome(400, 'invalid', 'invalid', 'replay');
-        }
-        $limits = new RateLimiter($this->config, $this->storage);
-        if (!$limits->countIp($this->ip)) {
-            return $this->outcome(429, 'rate', 'rate', 'ip_limit');
         }
         $validated = Validator::validate($fields);
         if ($validated === null) {

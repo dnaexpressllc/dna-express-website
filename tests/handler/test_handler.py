@@ -293,6 +293,31 @@ class TestSecurity(Base):
         self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
 
 
+class TestServiceUrlsMustBeHttps(unittest.TestCase):
+    """Outside service URLs are HTTPS only (Config::checkUrl); a config with http:// for one fails closed."""
+
+    BAD = {
+        "mail.graph_base": "http://graph.microsoft.com",
+        "mail.login_base": "http://login.microsoftonline.com",
+        "turnstile_verify_url": "http://challenges.cloudflare.com/turnstile/v0/siteverify",
+    }
+
+    def test_http_service_url_is_rejected(self):
+        for key, url in self.BAD.items():
+            with self.subTest(key=key), Harness(overrides={key: url}) as h:
+                status, _, body = h.request("GET", "/api/token.php", headers={"Accept": "application/json"})
+                self.assertEqual(status, 502, body)
+                self.assertEqual(json.loads(body), {"ok": False, "error": "failed"})
+                code, _, body = h.post(short_fields("x"))
+                self.assertEqual(code, 502, body)
+                self.assertEqual(h.state.messages, [])
+
+    def test_https_service_url_is_accepted(self):
+        with Harness(overrides={"mail.graph_base": "https://graph.microsoft.com"}) as h:
+            status, _, body = h.request("GET", "/api/token.php")
+            self.assertEqual(status, 200, body)
+
+
 class TestTooFast(Base):
     min_seconds = 3
 

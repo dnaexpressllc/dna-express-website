@@ -23,7 +23,7 @@ export default defineConfig({
     url: `http://127.0.0.1:${CTL_PORT}/messages`,
     reuseExistingServer: false,
     timeout: 60_000,
-    env: { DNA_PHP_PORT: PHP_PORT, DNA_CTL_PORT: CTL_PORT, DNA_MIN_SECONDS: "0", DNA_PER_IP: "100000",
+    env: { DNA_PHP_PORT: PHP_PORT, DNA_CTL_PORT: CTL_PORT, DNA_MIN_SECONDS: "3", DNA_PER_IP: "100000",
            PHP_BIN: process.env.PHP_BIN || (process.platform === "win32" ? "C:\\dev\\_tools\\php84\\php.exe" : "php") },
   },
 });

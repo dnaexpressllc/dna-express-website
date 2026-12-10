@@ -109,7 +109,8 @@ def make_mock_handler(state: MockState):
 class Harness:
     """Mock services + PHP server. Use as a context manager."""
 
-    def __init__(self, min_seconds: int = 0, per_ip_hour: int = 5, site_day: int = 50) -> None:
+    def __init__(self, min_seconds: int = 0, per_ip_hour: int = 5, site_day: int = 50, overrides: dict | None = None) -> None:
+        self.overrides = overrides or {}
         self.state = MockState()
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="dna-handler-"))
         self.data_dir = self.tmp / "var"
@@ -143,6 +144,12 @@ class Harness:
             "data_dir": str(self.data_dir),
             "limits": self.limits,
         }
+        for key, value in self.overrides.items():  # dotted keys, e.g. "mail.graph_base"
+            target = cfg
+            *parents, last = key.split(".")
+            for part in parents:
+                target = target[part]
+            target[last] = value
         path = self.tmp / "config.php"
         # Escape-safe: the PHP config just loads JSON written beside it.
         (self.tmp / "config.json").write_text(json.dumps(cfg), encoding="utf-8")

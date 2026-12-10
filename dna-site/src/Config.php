@@ -123,9 +123,15 @@ final class Config
     {
         $url = self::checkedString($url);
         $parts = parse_url($url);
-        if ($parts === false || !in_array($parts['scheme'] ?? '', ['http', 'https'], true)
-            || empty($parts['host']) || isset($parts['user']) || isset($parts['pass'])) {
+        if ($parts === false || empty($parts['host']) || isset($parts['user']) || isset($parts['pass'])) {
             throw new \RuntimeException('Invalid service URL');
+        }
+        // Outside services (Graph, Microsoft login, Turnstile) are HTTPS only. Plain http is accepted solely for
+        // loopback hosts, which can only be local test doubles and never leave the machine.
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $loopback = in_array(strtolower(trim($parts['host'], '[]')), ['127.0.0.1', 'localhost', '::1'], true);
+        if ($scheme !== 'https' && !($scheme === 'http' && $loopback)) {
+            throw new \RuntimeException('Service URL must use HTTPS');
         }
     }
 }

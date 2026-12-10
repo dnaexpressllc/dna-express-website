@@ -215,10 +215,10 @@
 {%- endmacro -%}
 
 {#- ---------------------------------------------------------------- quote form -#}
-{%- macro field(pfx, name, label, type="text", max=None, hint=None, optional=False, autocomplete=None, err=None, area=None) -%}
+{%- macro field(pfx, name, label, type="text", max=None, hint=None, optional=False, autocomplete=None, err=None, area=None, pattern=None) -%}
 <div class="field{% if area %} field--{{ area }}{% endif %}">
   <label for="{{ pfx }}-{{ name }}"><span>{{ t(label) }}{% if optional %} <span class="hint">{{ t(L.form.optional) }}</span>{% endif %}</span>{% if hint %}<span class="hint">{{ t(hint) }}</span>{% endif %}</label>
-  <input id="{{ pfx }}-{{ name }}" name="{{ name }}" type="{{ type }}"{% if max %} maxlength="{{ max }}"{% endif %}{% if not optional %} required{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if type == "email" %} spellcheck="false"{% endif %}{% if err %} data-err="{{ t(err) }}"{% endif %}>
+  <input id="{{ pfx }}-{{ name }}" name="{{ name }}" type="{{ type }}"{% if max %} maxlength="{{ max }}"{% endif %}{% if not optional %} required{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if type == "email" %} spellcheck="false"{% endif %}{% if pattern %} pattern="{{ pattern }}"{% endif %}{% if err %} data-err="{{ t(err) }}"{% endif %}>
   <p class="field__err" id="{{ pfx }}-{{ name }}-err" hidden>{{ icon("alert", 18) }}<span></span></p>
 </div>
 {%- endmacro -%}
@@ -251,14 +251,14 @@
     {{ field(pfx, "email", F.email, type="email", max=254, autocomplete="email", err=F.err_email, area="email") }}
     {{ field(pfx, "pickup", F.pickup, max=80, hint=F.max80, err=F.err_city, area="pickup") }}
     {{ field(pfx, "delivery", F.delivery, max=80, hint=F.max80, err=F.err_city, area="delivery") }}
-    {{ field(pfx, "phone", F.phone, type="tel", max=25, optional=True, autocomplete="tel", area="phone") }}
+    {{ field(pfx, "phone", F.phone, type="tel", max=25, optional=True, autocomplete="tel", pattern="[0-9+\-\(\)\. ]{0,25}", area="phone") }}
   </div>
   {%- else %}
   <div class="qform__grid">
     {{ field(pfx, "company", F.company, max=100, hint=F.max100, autocomplete="organization", err=F.err_company) }}
     {{ field(pfx, "name", F.name, max=100, hint=F.max100, autocomplete="name", err=F.err_name) }}
     {{ field(pfx, "email", F.email, type="email", max=254, autocomplete="email", err=F.err_email) }}
-    {{ field(pfx, "phone", F.phone, type="tel", max=25, optional=True, autocomplete="tel") }}
+    {{ field(pfx, "phone", F.phone, type="tel", max=25, optional=True, autocomplete="tel", pattern="[0-9+\-\(\)\. ]{0,25}") }}
   </div>
   {{ chips(pfx, "service", F.service, [("truckload", F.service_truckload), ("consolidation", F.service_consolidation)], F.err_choose) }}
   <div class="qform__grid qform__grid--3">

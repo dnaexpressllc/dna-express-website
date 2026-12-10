@@ -129,7 +129,8 @@
       return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     }
     var today = new Date();
-    var max = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+    // One day inside the server's limit (today + 1 year in El Paso time), so time zones never cause a rejection.
+    var max = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate() - 1);
     input.min = iso(today);
     input.max = iso(max);
   });
@@ -183,11 +184,14 @@
     var submitText = submitLabel.textContent;
     var widgetId = null;
     var prepared = null;
+    var tokenAt = 0;
+    // The server silently drops posts sent < 3 s after the token was issued (bot check), so never post earlier.
+    var MIN_WAIT_MS = 3500;
 
     function fetchToken() {
       return fetch("/api/token.php", { credentials: "same-origin", headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
-        .then(function (data) { tokenInput.value = data.t || ""; return data.k || ""; });
+        .then(function (data) { tokenInput.value = data.t || ""; tokenAt = Date.now(); return data.k || ""; });
     }
     function prepare() {
       if (prepared) return prepared;
@@ -260,6 +264,17 @@
           clearError(input);
         }
       });
+      var nativeBad = null;
+      qsa("input:not([required]):not([type='radio']):not([type='hidden'])", form).forEach(function (input) {
+        if (input.name === "website") return;
+        if (input.value && !input.checkValidity()) {
+          input.setAttribute("aria-invalid", "true");
+          if (!firstBad) { firstBad = input; nativeBad = input; }
+        } else if (input.getAttribute("aria-invalid") === "true") {
+          input.removeAttribute("aria-invalid");
+        }
+      });
+      if (nativeBad) { nativeBad.focus(); nativeBad.reportValidity(); }
       qsa("fieldset.chips", form).forEach(function (group) {
         var checked = qs("input[type='radio']:checked", group);
         var errEl = doc.getElementById(group.id.replace(/-group$/, "") + "-err");
@@ -305,6 +320,17 @@
         return tokenInput.value ? null : fetchToken();
       }).then(function () { return turnstileResponse(15000); });
       ready.then(function (tsToken) {
+        if (!tsToken) {
+          // The bot check is not finished (or could not load). Do not spend the form token or the hourly allowance.
+          setSending(false);
+          setMessage(errorBox, form.getAttribute("data-msg-failure"));
+          errorBox.hidden = false;
+          return null;
+        }
+        var wait = Math.max(0, MIN_WAIT_MS - (Date.now() - tokenAt));
+        return new Promise(function (resolve) { setTimeout(function () { resolve(tsToken); }, wait); });
+      }).then(function (tsToken) {
+        if (!tsToken) return null;
         var data = new URLSearchParams();
         new FormData(form).forEach(function (value, key) {
           if (typeof value !== "string") return;
@@ -319,6 +345,7 @@
           body: data.toString()
         });
       }).then(function (r) {
+        if (!r) return null;
         return r.json().catch(function () { return { ok: false, error: "failed" }; }).then(function (j) {
           if (r.ok && j.ok) {
             body.hidden = true;

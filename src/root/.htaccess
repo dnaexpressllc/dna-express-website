@@ -35,7 +35,7 @@ RedirectMatch 404 "(^|/)\.(?!well-known/)"
   Require all denied
 </FilesMatch>
 # The only PHP files that may run are the two form endpoints.
-<FilesMatch "\.(php|phtml|phar)$">
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pht|phps)(\.|$)">
   Require all denied
 </FilesMatch>
 <If "%{REQUEST_URI} =~ m#^/api/(quote|token)\.php$#">

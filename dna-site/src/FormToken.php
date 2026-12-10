@@ -43,7 +43,13 @@ final class FormToken
     {
         return $this->storage->locked('tokens/.lock', function () use ($nonce): bool {
             $cutoff = time() - $this->config->limit('token_ttl');
-            foreach (glob($this->storage->path('tokens/*.used')) ?: [] as $path) {
+            // Sweep expired nonces at most every 10 minutes, not on every request.
+            $marker = $this->storage->path('tokens/.pruned');
+            $sweep = !is_file($marker) || filemtime($marker) < time() - 600;
+            if ($sweep && !touch($marker)) {
+                throw new \RuntimeException('Cannot mark token sweep');
+            }
+            foreach ($sweep ? (glob($this->storage->path('tokens/*.used')) ?: []) : [] as $path) {
                 if (filemtime($path) < $cutoff) {
                     $this->storage->locked('tokens/' . basename($path), static function () use ($path): void {
                         if (!unlink($path)) {

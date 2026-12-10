@@ -58,10 +58,11 @@ Order of checks (first failure wins):
 2. **Size:** `CONTENT_LENGTH` > 10240, or the raw body read with a 10241-byte cap is > 10240 → `413`.
 3. **Origin:** `Origin` header must exactly equal one of `allowed_origins`. If `Origin` is absent, the `Referer` scheme+host+port must match one. Neither → reject (`invalid`).
 4. **Honeypot:** field `website` non-empty → **silent drop** (respond exactly like success, send nothing).
+4b. **Per-IP rate limit** (moved here from step 8 after the Codex review): counted before any token or nonce work.
 5. **Token:** field `t` must verify (constant-time compare), not be older than `token_ttl`, not be from the future (> 60 s skew). Missing/forged/expired → reject (`invalid`).
 6. **Too fast:** `now - issued_at < min_seconds` → **silent drop**.
 7. **Single use:** token nonce already used → reject (`invalid`); otherwise mark used (file in `data_dir/tokens/`, prune files older than `token_ttl`).
-8. **Per-IP rate limit:** count this POST for HMAC(ip_salt, REMOTE_ADDR) in the last hour; if the count *including this one* exceeds `per_ip_hour` → `429` (`rate`). Every POST that reaches this step counts. Use `flock`. Do not trust `X-Forwarded-For`.
+8. *(now step 4b)* **Per-IP rate limit:** count this POST for HMAC(ip_salt, REMOTE_ADDR) in the last hour; if the count *including this one* exceeds `per_ip_hour` → `429` (`rate`). Every POST that reaches this step counts. Use `flock`. Do not trust `X-Forwarded-For`.
 9. **Validation** (allowlist; any failure → `invalid`):
    - Every submitted value must be a string; reject any value containing CR, LF, NUL or any other control character (`/[\x00-\x1F\x7F]/u`), and reject invalid UTF-8.
    - Unknown field names are ignored (not echoed anywhere).

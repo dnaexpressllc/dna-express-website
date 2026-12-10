@@ -164,6 +164,47 @@ test("Turnstile: slot above the button; visible fallback renders there", async (
   expect(s.width).toBeLessThanOrEqual(302);
 });
 
+test("fast submit (under the 3 s bot minimum) still really sends, never a false success", async ({ page }) => {
+  await hardenPage(page);
+  await page.goto("/contact/");            // the form is on screen, so the token is issued at load
+  await fillShort(page, "c");               // and submitted well inside 3 seconds
+  await page.locator("#c-form [data-submit]").click();
+  await expect(page.locator("#c-form [data-form-success]")).toBeVisible({ timeout: 30000 });
+  await expect.poll(async () => (await messages()).length).toBe(1);
+});
+
+test("no bot-check token: nothing is posted, answers and form token are kept", async ({ page }) => {
+  await hardenPage(page);
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
+  let posted = 0;
+  page.on("request", (r) => { if (r.url().endsWith("/api/quote.php")) posted += 1; });
+  await page.goto("/contact/");
+  await fillShort(page, "c");
+  await page.locator("#c-form [data-submit]").click();
+  const err = page.locator("#c-form [data-form-error]");
+  await expect(err).toBeVisible({ timeout: 30000 });
+  await expect(err).toHaveText("Something went wrong. Email sales@dnaexpressllc.com.");
+  expect(posted).toBe(0);
+  await expect(page.locator("#c-company")).toHaveValue("Acme Manufacturing");
+  await expect(page.locator("#c-form [data-submit]")).toBeEnabled();
+});
+
+test("invalid optional phone is flagged and focused, nothing is posted", async ({ page }) => {
+  await hardenPage(page);
+  let posted = 0;
+  page.on("request", (r) => { if (r.url().endsWith("/api/quote.php")) posted += 1; });
+  await page.goto("/ship/");
+  await fillShort(page, "s", { phone: "555-0100 ext 4" });
+  await page.locator("#s-form").getByLabel("Truckload").check();
+  await page.locator("#s-form").getByLabel("Weekly").check();
+  await page.locator("#s-team-group").getByLabel("Yes").check();
+  await page.locator("#s-appt-group").getByLabel("No").check();
+  await page.locator("#s-form [data-submit]").click();
+  await expect(page.locator("#s-phone")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#s-phone")).toBeFocused();
+  expect(posted).toBe(0);
+});
+
 test("no JavaScript: noscript note, native validation, plain failure page", async ({ browser }, testInfo) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: isPhone(testInfo) ? { width: 390, height: 844 } : { width: 1440, height: 900 } });
   const page = await ctx.newPage();
