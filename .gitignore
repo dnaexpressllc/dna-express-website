@@ -1,0 +1,16 @@
+# dev-only tooling
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+# local test output
+test-results/
+playwright-report/
+.reports/
+.tmp/
+# never commit secrets or local config
+server/config.php
+.env
+.env.*
+!*.example
+*.log
