@@ -39,7 +39,7 @@ PHP: **8.2 minimum** (must also run on 8.4). Extensions: curl, openssl, mbstring
 | `mail.login_base` | default `https://login.microsoftonline.com` |
 | `mail.graph_base` | default `https://graph.microsoft.com` |
 | `data_dir` | default `__DIR__ . '/var'` |
-| `limits.per_ip_hour` (5), `limits.site_day` (50), `limits.min_seconds` (3), `limits.token_ttl` (7200) | abuse limits |
+| `limits.per_ip_hour` (5), `limits.site_day` (50), `limits.min_seconds` (3; max 60), `limits.token_ttl` (7200) | abuse limits |
 
 The recipient is a **code constant**: `sales@dnaexpressllc.com`. It is never read from config or the request.
 

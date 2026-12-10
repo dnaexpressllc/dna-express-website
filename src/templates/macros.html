@@ -28,7 +28,7 @@
 {%- macro header() -%}
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="site-header__logo" href="{{ url('home') }}" aria-label="{{ t(L.site.home_label) }}"><img src="{{ asset('img/dna-logo-color.svg') }}" alt="{{ t(L.site.logo_alt) }}" width="90" height="52"></a>
+    <a class="site-header__logo" href="{{ url('home') }}" aria-label="{{ t(L.site.home_label) }}"><img src="{{ asset('img/dna-logo-color.svg') }}" alt="{{ t(L.site.logo_alt) }}" width="91" height="52"></a>
     <div class="site-header__right">
       <nav class="nav" aria-label="{{ t(L.site.nav_label) }}">
         {%- for key in ["ship", "drive", "about", "contact"] %}
@@ -75,7 +75,7 @@
   {%- if slim %}
     <p class="site-footer__slim"><span>{{ t(L.site.footer.legal) }} · {{ t(L.site.footer.ids) }} · <a href="{{ safer }}">{{ t(L.site.footer.verify) }}{{ icon("arrow", 16) }}</a></span> <span class="site-footer__copy">{{ copyright }}</span></p>
   {%- else %}
-    <img class="site-footer__logo" src="{{ asset('img/dna-logo-white.svg') }}" alt="{{ t(L.site.logo_alt) }}" width="76" height="44" loading="lazy">
+    <img class="site-footer__logo" src="{{ asset('img/dna-logo-white.svg') }}" alt="{{ t(L.site.logo_alt) }}" width="77" height="44" loading="lazy">
     <div class="site-footer__grid">
       <p><b>{{ t(L.site.footer.legal) }}</b><br>{{ t(L.site.footer.office) }}<br><a href="mailto:{{ email }}">{{ email }}</a>
       {#- PHONE SLOT (HOLD until Josh adds the DNA line; never the personal number the facts sheet forbids). Goes under the email:

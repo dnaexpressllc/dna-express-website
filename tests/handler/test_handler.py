@@ -327,7 +327,8 @@ class TestServiceUrlsMustBeHttps(unittest.TestCase):
     def test_other_bad_configs_fail_closed(self):
         for overrides in ({"mail.graph_base": "https://graph.microsoft.com/?mode=prod"},
                           {"mail.login_base": "https://login.microsoftonline.com/#x"},
-                          {"limits": {"per_ip_hour": 5, "site_day": 50, "min_seconds": 7200, "token_ttl": 7200}}):
+                          {"limits": {"per_ip_hour": 5, "site_day": 50, "min_seconds": 7200, "token_ttl": 7200}},
+                          {"limits": {"per_ip_hour": 5, "site_day": 50, "min_seconds": 61, "token_ttl": 7200}}):
             with self.subTest(overrides=overrides), Harness(overrides=overrides) as h:
                 status, _, body = h.request("GET", "/api/token.php", headers={"Accept": "application/json"})
                 self.assertEqual(status, 502, body)

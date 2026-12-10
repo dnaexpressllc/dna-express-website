@@ -57,7 +57,9 @@ final class Config
             }
         }
         // A token must be able to pass the "too fast" check before it expires, or every visitor is silently dropped.
-        if ($values['limits']['min_seconds'] >= $values['limits']['token_ttl']) {
+        // min_seconds is a bot-check pause, never more than a minute: longer values would outlast Turnstile's
+        // 300-second response life and the page's token refresh.
+        if ($values['limits']['min_seconds'] > 60 || $values['limits']['min_seconds'] >= $values['limits']['token_ttl']) {
             throw new \RuntimeException('Invalid limit configuration');
         }
     }

@@ -218,13 +218,14 @@
 
     // One owner for the form token: each refresh replaces tokenPromise; an older response never overwrites a newer one.
     function refreshToken() {
-      var p = withTimeout(fetch("/api/token.php", { credentials: "same-origin", headers: { Accept: "application/json" } }), STEP_TIMEOUT_MS)
-        .then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
+      // The deadline covers the whole response, body included, so a stalled body can never hold the submit.
+      var p = withTimeout(fetch("/api/token.php", { credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); }), STEP_TIMEOUT_MS)
         .then(function (data) {
           if (tokenPromise === p) {
             tokenInput.value = data.t || "";
             tokenAt = Date.now();
-            if (typeof data.w === "number" && data.w >= 0) minWaitMs = data.w * 1000 + 500;
+            if (typeof data.w === "number" && data.w >= 0) minWaitMs = Math.min(data.w, 60) * 1000 + 500;
             tokenPending = false;
           }
           return data.k || "";
@@ -380,13 +381,15 @@
       function finish(fn) { if (done || attempt !== attemptSeq) return; done = true; fn(); }
       // Join a token request already in flight; replace only a missing or too-old token.
       if (!tokenPending && (!tokenInput.value || Date.now() - tokenAt > TOKEN_MAX_AGE_MS)) refreshToken();
-      prepare().then(function () { return turnstileResponse(STEP_TIMEOUT_MS); }).then(function (tsToken) {
+      // Order: token old enough -> fresh Turnstile response -> post, so the Turnstile response (valid 300 s)
+      // is read just before sending and can never expire during the minimum wait.
+      prepare().then(sendableToken).then(function () { return turnstileResponse(STEP_TIMEOUT_MS); }).then(function (tsToken) {
         if (!tsToken) {
           // The bot check is not finished (or could not load). Do not spend the form token or the hourly allowance.
           finish(function () { showFailure("failed"); });
           return null;
         }
-        return sendableToken().then(function () {
+        return Promise.resolve().then(function () {
           var data = new URLSearchParams();
           new FormData(form).forEach(function (value, key) {
             if (typeof value !== "string") return;
