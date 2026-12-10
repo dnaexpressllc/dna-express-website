@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--about">
+  <div class="wrap hero__inner hero__inner--20">
+    <h1 class="h-hero">{{ t(p.h1) }}</h1>
+    <p class="hero__sub">{{ t(p.sub) }}</p>
+  </div>
+  {{ m.road() }}
+</section>
+
+<section class="section">
+  <div class="wrap story">
+    <div class="story__text stack-20">
+      <h2 class="h2">{{ t(p.story_h2) }}</h2>
+      {%- for para in p.story %}
+      <p class="{{ 'story__first' if loop.first else 'p-18' }}">{{ t(para) }}</p>
+      {%- endfor %}
+    </div>
+    {{ m.photo_slot("photo-slot--about") }}
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap stack-40">
+    <h2 class="h2">{{ t(p.tech_h2) }}</h2>
+    <div class="grid grid--why">
+      {%- for c in p.tech %}
+      <div class="card card--tech"><div class="tick" aria-hidden="true"></div><b class="item-title">{{ t(c.h) }}</b><span>{{ t(c.p) }}</span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap visit">
+    <div class="visit__text stack-14">
+      <h2 class="h2">{{ t(p.visit_h2) }}</h2>
+      <p class="p-19">{{ rich(p.visit) }}</p>
+    </div>
+    <a class="btn btn--primary btn--56" href="mailto:{{ email }}">{{ email }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--home">
+  <div class="wrap hero__inner">
+    <h1 class="h-hero">{% for line in p.h1 %}{{ t(line) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+    <p class="hero__sub">{{ t(p.sub) }}</p>
+    <p class="hero__lead">{{ t(p.lead) }}</p>
+    <div class="chooser">
+      <a class="btn btn--chooser" href="{{ url('ship') }}">{{ t(p.ship) }}{{ m.icon("arrow", 28) }}</a>
+      <a class="btn btn--chooser" href="{{ url('drive') }}">{{ t(p.drive) }}{{ m.icon("arrow", 28) }}</a>
+    </div>
+  </div>
+  {{ m.road() }}
+</section>
+
+{{ m.verify_strip(p) }}
+
+<section class="section">
+  <div class="wrap stack-40">
+    <h2 class="h2">{{ t(p.why_h2) }}</h2>
+    <div class="grid grid--why">
+      {%- for item in p.why %}
+      <div class="tick-item"><div class="tick" aria-hidden="true"></div><h3 class="h3">{{ t(item.h) }}</h3><p>{{ t(item.p) }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap stack-40">
+    <h2 class="h2">{{ t(p.haul_h2) }}</h2>
+    <div class="grid grid--cards">
+      {%- for card in p.haul %}
+      <article class="card"><h3 class="h-card">{{ t(card.h) }}</h3><p>{{ t(card.p) }}</p><a class="more" href="{{ url(card.href.split('#')[0]) }}#{{ card.href.split('#')[1] }}">{{ t(card.link) }}{{ m.icon("arrow", 18) }}</a></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap teaser">
+    <div class="teaser__text">
+      <h2 class="h2">{{ t(p.lanes_h2) }}</h2>
+      <p class="teaser__regions">{{ t(L.map.el_paso) }} {{ m.both() }} {{ t(p.lanes_regions) }}</p>
+      <a class="more" href="{{ url('ship') }}#lanes">{{ t(p.lanes_link) }}{{ m.icon("arrow", 18) }}</a>
+    </div>
+    <div class="teaser__map">{{ m.lane_teaser() }}</div>
+  </div>
+</section>
+
+<section class="section section--grey" id="quote">
+  <div class="wrap stack-32">
+    <h2 class="h2">{{ t(p.quote_h2) }}</h2>
+    {{ m.quote_form("short", "q") }}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band__inner">
+    <div class="band__text">
+      <h2 class="h2 h2--band">{{ t(p.band_h2) }}</h2>
+      <p>{{ t(p.band_p_before) }}<!-- [CONFIRM AT LAUNCH] "new equipment": remove the next span if the new tractors are not delivered by launch. --><span data-confirm-at-launch>{{ t(p.band_p_confirm) }}</span>{{ t(p.band_p_after) }}</p>
+    </div>
+    {{ m.apply(p.band_btn, "btn btn--onred") }}
+  </div>
+</section>
+{% endblock %}

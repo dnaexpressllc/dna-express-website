@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--contact">
+  <div class="wrap hero__inner hero__inner--contact">
+    <h1 class="h-hero">{{ t(p.h1) }}</h1>
+  </div>
+  {{ m.road() }}
+</section>
+
+<section class="section section--grey section--80">
+  <div class="wrap contact">
+    <div class="contact__info">
+      <dl class="contact__list">
+        <div><dt>{{ t(p.email_label) }}</dt><dd><a href="mailto:{{ email }}">{{ email }}</a></dd></div>
+        <div><dt>{{ t(p.office_label) }}</dt><dd>{{ t(p.office[0]) }}<br>{{ t(p.office[1]) }}</dd></div>
+        {#- PHONE SLOT (HOLD until Josh adds the DNA line; never 915-549-6766):
+        <div><dt>{{ t(p.phone_label) }}</dt><dd><a href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a></dd></div>
+        -#}
+      </dl>
+      <div class="drivers-card">
+        <b>{{ t(p.drivers) }}</b>
+        {{ m.apply(p.apply, "btn btn--white", 16) }}
+      </div>
+    </div>
+    <div class="contact__form" id="quote">
+      <h2 class="h2 h2--36">{{ t(p.quote_h2) }}</h2>
+      {{ m.quote_form("short", "c") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

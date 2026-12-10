@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--drive">
+  <div class="wrap hero__inner hero__inner--split">
+    <div class="hero__col">
+      <h1 class="h-drive">{{ t(p.h1) }}</h1>
+      <p class="hero__lead">{{ t(p.lead) }}</p>
+      {{ m.apply(p.apply, "btn btn--chooser btn--apply-hero", 22) }}
+    </div>
+    {{ m.photo_slot("photo-slot--drive") }}
+  </div>
+  {{ m.road() }}
+</section>
+
+<section class="section">
+  <div class="wrap stack-36">
+    <h2 class="h2">{{ t(p.job_h2) }}</h2>
+    <ul class="grid grid--job">
+      {%- for j in p.job %}
+      <li class="tick-item"><div class="tick" aria-hidden="true"></div><b class="item-title">{{ t(j.h) }}</b><span>{{ t(j.p) }}</span></li>
+      {%- endfor %}
+      <!-- [CONFIRM AT LAUNCH] "New Volvo tractors": remove this whole <li> if the tractors are not delivered by launch. -->
+      <li class="tick-item" data-confirm-at-launch><div class="tick" aria-hidden="true"></div><b class="item-title">{{ t(p.job_confirm) }}</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap hometime">
+    <div class="hometime__text">
+      <h2 class="h2">{{ t(p.home_h2) }}</h2>
+      <p class="p-19">{{ t(p.home_p) }}</p>
+    </div>
+    <div class="week" aria-hidden="true">
+      {%- for n in [1, 2, 3] %}
+      <div class="week__card{% if n == 3 %} week__card--home{% endif %}">
+        <b>{{ t(L.week.w) }} {{ n }}</b>
+        <div class="week__bars"><div></div><div{% if n == 3 %} class="is-home"{% endif %}></div></div>
+        {%- if n < 3 %}
+        <span>{{ t(L.week.two) }}</span>
+        {%- else %}
+        <span class="week__long">{{ t(L.week.one) }}</span><span class="week__short">{{ t(L.week.one_short) }}</span>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid--look">
+    <div class="stack-20">
+      <h2 class="h2">{{ t(p.look_h2) }}</h2>
+      <ul class="checklist">
+        {%- for item in p.look %}
+        <li>{{ m.icon("check", 22) }}<span>{{ t(item) }}</span></li>
+        {%- endfor %}
+      </ul>
+      <p class="safety"><b>{{ t(p.safety_label) }}</b> {{ t(p.safety) }}</p>
+    </div>
+    <div class="stack-20">
+      <h2 class="h2">{{ t(p.apply_h2) }}</h2>
+      {{ m.steps(p.steps, "steps--list") }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="wrap wrap--880 stack-28">
+    <h2 class="h2">{{ t(p.faq_h2) }}</h2>
+    {{ m.faq(p.faq) }}
+  </div>
+</section>
+
+<section class="band band--drive">
+  <div class="wrap band__inner">
+    <h2 class="h2 h2--band">{{ t(p.band_h2) }}</h2>
+    {{ m.apply(p.apply, "btn btn--onred") }}
+  </div>
+</section>
+{% endblock %}

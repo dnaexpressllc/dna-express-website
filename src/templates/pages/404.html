@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--404">
+  <div class="wrap hero__inner hero__inner--404">
+    <p class="label-404" aria-hidden="true">{{ t(p.label) }}</p>
+    <h1 class="h-hero h-hero--404">{{ t(p.h1) }}</h1>
+    <p class="text-404">{{ rich(p.text) }}</p>
+  </div>
+  {{ m.road() }}
+</section>
+{% endblock %}
+{% block footer %}{{ m.footer(slim=True) }}{% endblock %}

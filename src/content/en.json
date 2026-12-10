@@ -1,0 +1,232 @@
+{
+  "lang": "en",
+  "site": {
+    "skip": "Skip to content",
+    "home_label": "DNA Express home",
+    "logo_alt": "DNA Express",
+    "nav_label": "Main",
+    "lang_label": "Language",
+    "nav": {"ship": "Ship", "drive": "Drive", "about": "About", "contact": "Contact"},
+    "quote": "Get a quote",
+    "menu": "Menu",
+    "newtab": "(opens IntelliApp in a new tab)",
+    "to_and_from": "to and from",
+    "verify_label": "Verify DNA Express",
+    "footer": {
+      "legal": "DNA Express LLC",
+      "office": "Office: 13770 Nayarit Dr, El Paso, TX 79928",
+      "ids": "USDOT 7558013 · MC-65572040",
+      "verify": "Verify on FMCSA SAFER",
+      "drive": "Drive for DNA",
+      "apply": "Apply",
+      "privacy": "Privacy",
+      "copyright": "© {year} DNA Express LLC"
+    }
+  },
+  "form": {
+    "aria": "Request a quote",
+    "company": "Company", "name": "Name", "email": "Email", "phone": "Phone", "optional": "(optional)",
+    "pickup": "Pickup city/state", "delivery": "Delivery city/state",
+    "max100": "100 max", "max80": "80 max",
+    "service": "Service", "service_truckload": "Truckload", "service_consolidation": "El Paso pickup & consolidation",
+    "ready": "Ready date",
+    "often": "How often", "often_one": "One-time", "often_weekly": "Weekly", "often_ongoing": "Ongoing", "often_rfp": "I have an RFP",
+    "rfp_note": "Email your RFP file to sales@dnaexpressllc.com. We don't accept file uploads on this site.",
+    "team": "Team service needed?", "appt": "Appointment required?", "yes": "Yes", "no": "No",
+    "notes": "Anything else we should know?",
+    "security_label": "Security check",
+    "noscript": "This form needs JavaScript. You can also email your lane to sales@dnaexpressllc.com.",
+    "sending": "Sending…",
+    "err_company": "Enter your company name.",
+    "err_name": "Enter your name.",
+    "err_email": "Enter an email address, like name@company.com.",
+    "err_city": "Enter a city and state, like El Paso, TX.",
+    "err_choose": "Choose one.",
+    "success": "Thanks. Your request went to our team at sales@dnaexpressllc.com. A person will get back to you.",
+    "failure": "Something went wrong. Email [[sales@dnaexpressllc.com]].",
+    "rate": "Too many requests. Try again later or [[email us]].",
+    "short_submit": "Request a quote",
+    "short_note": "A person on our team answers every request. We don't send automated prices.",
+    "full_submit": "Send request"
+  },
+  "map": {
+    "aria": "Lane map: El Paso to Michigan, Indiana, Illinois, Tennessee, Laredo and Southern California",
+    "regions_label": "Regions",
+    "el_paso": "El Paso",
+    "card_title": "Where we run.",
+    "card_text": "Tap a region.",
+    "regions": [
+      {"id": "michigan", "name": "Michigan (Detroit area)", "label": "Michigan", "dest": "the Detroit area."},
+      {"id": "indiana", "name": "Indiana", "label": "Indiana", "dest": "Indianapolis."},
+      {"id": "illinois", "name": "Illinois", "label": "Illinois", "dest": "Chicago."},
+      {"id": "tennessee", "name": "Tennessee", "label": "Tennessee", "dest": "Memphis and the Nashville area."},
+      {"id": "laredo", "name": "Laredo", "label": "Laredo", "dest": "the Laredo border."},
+      {"id": "socal", "name": "Southern California", "label": "Southern California", "dest": "the Los Angeles area."}
+    ]
+  },
+  "week": {"w": "Week", "two": "2 round trips", "one": "1 round trip + home", "one_short": "1 trip + home"},
+  "pages": {
+    "home": {
+      "title": "DNA Express | Team Dry Van Trucking out of El Paso, TX",
+      "description": "Team dry van truckload and El Paso / Santa Teresa pickups and consolidation. Run by the 5th generation in trucking. USDOT 7558013 · MC-65572040.",
+      "h1": ["Team dry van", "out of El Paso."],
+      "sub": "Run by the 5th generation in trucking.",
+      "lead": "DNA Express hauls truckload freight between El Paso and the Midwest, Tennessee, Laredo and Southern California with team drivers and technology that keeps our customers, our drivers and our own people informed.",
+      "ship": "Ship with DNA",
+      "drive": "Drive for DNA",
+      "verify_ids": "USDOT 7558013 · MC-65572040",
+      "verify_text": "— Licensed motor carrier of property.",
+      "verify_link": "Check us on FMCSA SAFER",
+      "why_h2": "Why DNA",
+      "why": [
+        {"h": "Five generations of trucking.", "p": "Trucking is our family's trade. Over the last 20 years we've built trucking companies, brokerages and warehouses. DNA Express puts all of it to work on your freight."},
+        {"h": "Based in El Paso.", "p": "Our office is on Nayarit Drive, and we pick up and consolidate freight across El Paso and Santa Teresa."},
+        {"h": "Technology that serves people.", "p": "We use technology for three groups: customers who want straight answers, drivers who want a fair schedule, and employees who want less paperwork."}
+      ],
+      "haul_h2": "What we haul",
+      "haul": [
+        {"h": "Team dry van truckload", "p": "Over-the-road dry van freight with team drivers, from El Paso to the Midwest, Tennessee, Laredo and Southern California and back.", "link": "See lanes", "href": "ship#lanes"},
+        {"h": "El Paso & Santa Teresa pickups and consolidation", "p": "Local pickups and load consolidation for shippers moving freight through El Paso.", "link": "How it works", "href": "ship#how"}
+      ],
+      "lanes_h2": "Where we run.",
+      "lanes_regions": "Michigan · Indiana · Illinois · Tennessee · Laredo · Southern California.",
+      "lanes_link": "View the lane map",
+      "quote_h2": "Need a truck? Tell us the lane.",
+      "band_h2": "A balance of good money and home time.",
+      "band_p_before": "Team dry van out of El Paso",
+      "band_p_confirm": ", new equipment",
+      "band_p_after": ", and a schedule built around getting you home.",
+      "band_btn": "Apply to drive"
+    },
+    "ship": {
+      "title": "Ship with DNA Express | El Paso Team Dry Van & Consolidation",
+      "description": "Team dry van truckload between El Paso and the Midwest, Tennessee, Laredo and Southern California, plus El Paso and Santa Teresa pickups and consolidation.",
+      "h1": "Team dry van from El Paso to the Midwest, Tennessee, Laredo and Southern California, and back.",
+      "lead": "One call covers it: local pickups and consolidation in El Paso and Santa Teresa, and team truckload on the lanes that matter to you.",
+      "services": [
+        {"h": "Team dry van truckload", "p": "Two drivers per truck keep freight moving on long lanes. Over-the-road, dry van, based in El Paso."},
+        {"h": "El Paso & Santa Teresa pickups and consolidation", "p": "We pick up at your suppliers across El Paso and Santa Teresa and consolidate the freight into full loads."}
+      ],
+      "lanes_h2": "Where we run.",
+      "lanes_hint": "Tap a region.",
+      "lanes_ask": "Running a lane that isn't on the map? Ask. We quote by lane.",
+      "how_h2": "How we work",
+      "how": [
+        {"h": "Send your lane.", "p": "Use the form, or email sales@dnaexpressllc.com. RFPs welcome by email."},
+        {"h": "We call you.", "p": "A person on our team reviews the lane and gets back to you with a quote."},
+        {"h": "Set us up.", "p": "We send our carrier packet for your onboarding."},
+        {"h": "First load.", "p": "We dispatch, keep you updated, and deliver."}
+      ],
+      "verify_h2": "Check us before you book us.",
+      "verify_ids": "USDOT 7558013 · MC-65572040",
+      "verify_text": " · Motor carrier of property, interstate.",
+      "verify_btn": "View our FMCSA SAFER record",
+      "faq_h2": "Shipper FAQ",
+      "faq": [
+        {"q": "How do I get a quote?", "a": "Send the pickup and delivery cities, the ready date and how often the freight moves, or email your RFP to sales@dnaexpressllc.com. A person on our team reviews it and gets back to you. We don't publish rates because every lane is priced on its own."},
+        {"q": "How do I check that DNA Express is a licensed carrier?", "a": "Look us up on FMCSA SAFER under USDOT 7558013 or MC-65572040. The link is on every page."},
+        {"q": "What equipment do you run?", "a": "Dry van trailers with team drivers."},
+        {"q": "Do you handle pickups and consolidation in El Paso?", "a": "Yes. We pick up across El Paso and Santa Teresa and consolidate freight into full loads."},
+        {"q": "What lanes do you run?", "a": "El Paso to and from Michigan, Indiana, Illinois, Tennessee, Laredo and Southern California. Ask about others."},
+        {"q": "How do I set DNA Express up as a carrier?", "a": "Request our carrier packet at sales@dnaexpressllc.com. Insurance details are provided during setup."},
+        {"q": "Can I send you an RFP?", "a": "Yes. Email it to sales@dnaexpressllc.com with your company name and the lanes in the subject line."}
+      ],
+      "quote_h2": "Request a quote"
+    },
+    "drive": {
+      "title": "Drive for DNA Express | Team Dry Van Jobs out of El Paso",
+      "description": "Team dry van driving jobs out of El Paso with a balance of good money and home time. Apply online.",
+      "h1": "A balance of good money and home time.",
+      "lead": "Team dry van, over-the-road, out of El Paso, with a 5th-generation trucking family that knows what drivers need.",
+      "apply": "Apply now",
+      "job_h2": "The job",
+      "job": [
+        {"h": "Team driving", "p": "Two drivers, one truck, long lanes that keep the wheels turning."},
+        {"h": "Dry van", "p": "No reefer, no flatbed."},
+        {"h": "Based in El Paso", "p": "Start and finish at home."}
+      ],
+      "job_confirm": "New Volvo tractors",
+      "home_h2": "Home time",
+      "home_p": "Teams typically run two round trips a week, then one the third week. That lighter week is your time at home.",
+      "look_h2": "What we look for",
+      "look": [
+        "Valid CDL-A",
+        "At least 2 years of verifiable driving experience",
+        "Ready to run as a team. Bring your partner, or we'll pair you with one.",
+        "Able to pass DOT drug and alcohol testing and a background check"
+      ],
+      "safety_label": "Safety:",
+      "safety": "we run a DOT drug and alcohol testing program through a third-party administrator, and we keep driver qualification files in-house.",
+      "apply_h2": "How to apply",
+      "steps": [
+        {"h": "Apply online.", "p": "The application takes a few minutes on your phone."},
+        {"h": "We call you.", "p": "A recruiter reviews your application and calls you back."},
+        {"h": "Orientation.", "p": "Paperwork, testing and your first dispatch."}
+      ],
+      "faq_h2": "Driver FAQ",
+      "faq": [
+        {"q": "What kind of driving is it?", "a": "Team, over-the-road, dry van, based in El Paso."},
+        {"q": "How does home time work?", "a": "Teams typically run two round trips a week, then one the third week. That lighter week is your time at home."},
+        {"q": "What will I drive?", "a": "", "a_confirm": "New Volvo tractors", "a_after": " pulling dry vans."},
+        {"q": "Do I need a team partner?", "a": "No. Bring your partner, or we'll pair you with one."},
+        {"q": "How much experience do I need?", "a": "At least 2 years of verifiable driving experience with a CDL-A."},
+        {"q": "How do I apply?", "a": "Tap **Apply now**. The application is online through IntelliApp and works on a phone."}
+      ],
+      "band_h2": "A balance of good money and home time."
+    },
+    "about": {
+      "title": "About DNA Express | 5th Generation in Trucking, El Paso TX",
+      "description": "DNA Express is run by the 5th generation in trucking, with 20 years of building trucking companies, brokerages and warehouses.",
+      "h1": "Trucking is in our DNA.",
+      "sub": "The 5th generation in trucking, running on today's technology.",
+      "story_h2": "Our story",
+      "story": [
+        "Trucking is our family's trade. We're the fifth generation to make a living moving freight.",
+        "Over the last 20 years we've built trucking companies, brokerages and warehouses. We've seen what works: freight that moves when it's supposed to, drivers who get home, and offices that aren't buried in paperwork. We've also seen what breaks.",
+        "DNA Express is where we put that experience to work. We're based in El Paso, we run team dry van freight to the Midwest, Tennessee, Laredo and Southern California, and we pick up and consolidate freight across El Paso and Santa Teresa."
+      ],
+      "tech_h2": "Technology that serves people",
+      "tech": [
+        {"h": "For customers", "p": "Straight answers. Quotes from a person, and clear updates while your freight moves."},
+        {"h": "For drivers", "p": "A fair, predictable schedule, so the balance of good money and home time actually holds."},
+        {"h": "For our employees", "p": "Less paperwork and more time for the work that matters."}
+      ],
+      "visit_h2": "Visit us",
+      "visit": "Our office is at **13770 Nayarit Dr, El Paso, TX 79928**. Shippers are welcome to stop by. Email sales@dnaexpressllc.com first so we're there."
+    },
+    "contact": {
+      "title": "Contact DNA Express | El Paso, TX",
+      "description": "Request a quote or reach DNA Express in El Paso. sales@dnaexpressllc.com · 13770 Nayarit Dr, El Paso, TX 79928.",
+      "h1": "Talk to DNA Express.",
+      "email_label": "Email",
+      "office_label": "Office",
+      "office": ["13770 Nayarit Dr", "El Paso, TX 79928"],
+      "phone_label": "Phone",
+      "drivers": "Drivers",
+      "apply": "Apply to drive",
+      "quote_h2": "Request a quote"
+    },
+    "privacy": {
+      "title": "Privacy | DNA Express",
+      "description": "What the DNA Express quote form collects and where it goes.",
+      "h1": "Privacy",
+      "updated": "Last updated: {date}",
+      "sections": [
+        {"h": "What the quote form collects", "p": ["When you send a quote request, the form collects what you type: company, name, email, phone (if you give it), pickup and delivery city and state, and, on the full form, the service, ready date, how often the freight moves, team and appointment needs, and your notes. The site has no file upload."]},
+        {"h": "Where it goes", "p": ["Each request becomes one plain-text email to DNA Express's sales inbox, sales@dnaexpressllc.com, where a person on our team reads it and answers you. The site does not keep a database of requests and does not sell or share them. No automated system reads or answers your request."]},
+        {"h": "Bot check", "p": ["To keep spam out, the form uses Cloudflare Turnstile, a bot check from Cloudflare. It may run a short check in your browser when you use the form. Cloudflare's own privacy policy covers that check."]},
+        {"h": "Cookies and tracking", "p": ["This site sets no cookies and runs no advertising or tracking scripts."]},
+        {"h": "Abuse logs", "p": ["To stop abuse, the server keeps a short log of form attempts: the time, a scrambled (hashed) form of your IP address and whether the request was accepted. The log never contains what you typed. It is deleted after 30 days. Our web host may also keep standard server access logs."]},
+        {"h": "Driver applications", "p": ["Driver applications are not collected on this site. The Apply buttons open IntelliApp, a separate application service with its own privacy terms."]},
+        {"h": "Ask us to delete your information", "p": ["To ask what we have from you, or to have your quote request deleted from our inbox, email sales@dnaexpressllc.com with the subject line \"Privacy request\"."]}
+      ]
+    },
+    "404": {
+      "title": "Page not found | DNA Express",
+      "description": "",
+      "label": "404",
+      "h1": "That page isn't here.",
+      "text": "Try [Ship with DNA](ship), [Drive for DNA](drive) or the [home page](home)."
+    }
+  }
+}
