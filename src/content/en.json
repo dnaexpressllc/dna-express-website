@@ -223,7 +223,7 @@
     },
     "404": {
       "title": "Page not found | DNA Express",
-      "description": "",
+      "description": "That page isn't here.",
       "label": "404",
       "h1": "That page isn't here.",
       "text": "Try [Ship with DNA](ship), [Drive for DNA](drive) or the [home page](home)."

@@ -101,9 +101,10 @@ class Builder:
 
     # ---------- steps ----------
     def copy_static(self) -> None:
-        if OUT.exists():
-            shutil.rmtree(OUT)
-        OUT.mkdir()
+        # Empty the folder rather than deleting it (a dev server may be using it as its working directory).
+        OUT.mkdir(exist_ok=True)
+        for child in OUT.iterdir():
+            shutil.rmtree(child) if child.is_dir() else child.unlink()
         static = SRC / "static"
         for sub in ("fonts", "img", "js"):
             for f in sorted((static / sub).iterdir()):
@@ -175,7 +176,7 @@ class Builder:
                     "canonical": ORIGIN + path,
                     "alt_en": ORIGIN + en_path, "alt_es": ORIGIN + es_path,
                     "alt_en_path": en_path, "alt_es_path": es_path,
-                    "noindex": key == "404",
+                    "noindex": False,  # real misses get HTTP 404 from Apache; /404.html is in no sitemap or link
                     "quote_href": "#quote" if key in FORM_PAGES else PAGES["ship"][idx] + "#quote",
                     "intelliapp": INTELLIAPP, "safer": SAFER, "email": EMAIL,
                     "copyright": self.t(L["site"]["footer"]["copyright"]).replace("{year}", str(self.year)),

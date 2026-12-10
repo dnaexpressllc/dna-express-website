@@ -84,8 +84,6 @@ test("canonical, hreflang and JSON-LD", async ({ page }) => {
       if (["/ship/", "/drive/", "/es/fletes/", "/es/operadores/"].includes(p)) expect(types).toContain("FAQPage");
     }
   }
-  await page.goto("/404.html");
-  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", "noindex");
 });
 
 test("phone menu: open, focus kept inside, Esc closes", async ({ page }, testInfo) => {

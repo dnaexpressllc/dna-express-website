@@ -223,7 +223,7 @@
     },
     "404": {
       "title": "TODO-ES:Page not found | DNA Express",
-      "description": "",
+      "description": "Esta página no existe.",
       "label": "404",
       "h1": "Esta página no existe.",
       "text": "Vaya a [Fletes](ship), [Operadores](drive) o a la [página de inicio](home)."
