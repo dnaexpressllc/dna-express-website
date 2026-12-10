@@ -1,0 +1,14 @@
+{
+  "name": "dna-express-website-devtools",
+  "private": true,
+  "description": "Dev-only test tooling. Nothing here is deployed; the server runs no npm packages.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:lighthouse": "node tests/tools/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "lighthouse": "^13.8.0"
+  }
+}
