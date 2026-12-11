@@ -9,8 +9,8 @@
   "es": {
     "title": "DNA Express",
     "success": "Gracias. Su solicitud ya le llegó a nuestro equipo en sales@dnaexpressllc.com. Una persona le va a contestar.",
-    "failure": "Something went wrong. Email [[sales@dnaexpressllc.com]].",
-    "rate": "Too many requests. Try again later or [[email us]].",
+    "failure": "Algo salió mal. Escríbanos a [[sales@dnaexpressllc.com]].",
+    "rate": "Demasiadas solicitudes. Intente más tarde o [[escríbanos]].",
     "back": "página de inicio"
   }
 }
