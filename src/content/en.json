@@ -94,7 +94,6 @@
       "quote_h2": "Need a truck? Tell us the lane.",
       "band_h2": "A balance of good money and home time.",
       "band_p_before": "Team dry van out of El Paso",
-      "band_p_confirm": ", new equipment",
       "band_p_after": ", and a schedule built around getting you home.",
       "band_btn": "Apply to drive"
     },
@@ -145,7 +144,6 @@
         {"h": "Dry van", "p": "No reefer, no flatbed."},
         {"h": "Based in El Paso", "p": "Start and finish at home."}
       ],
-      "job_confirm": "New Volvo tractors",
       "home_h2": "Home time",
       "home_p": "Teams typically run two round trips a week, then one the third week. That lighter week is your time at home.",
       "look_h2": "What we look for",
@@ -167,7 +165,6 @@
       "faq": [
         {"q": "What kind of driving is it?", "a": "Team, over-the-road, dry van, based in El Paso."},
         {"q": "How does home time work?", "a": "Teams typically run two round trips a week, then one the third week. That lighter week is your time at home."},
-        {"q": "What will I drive?", "a": "", "a_confirm": "New Volvo tractors", "a_after": " pulling dry vans."},
         {"q": "Do I need a team partner?", "a": "No. Bring your partner, or we'll pair you with one."},
         {"q": "How much experience do I need?", "a": "At least 2 years of verifiable driving experience with a CDL-A."},
         {"q": "How do I apply?", "a": "Tap **Apply now**. The application is online through IntelliApp and works on a phone."}

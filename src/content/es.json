@@ -94,7 +94,6 @@
       "quote_h2": "¿Necesita un tráiler? Díganos la ruta.",
       "band_h2": "Un equilibrio entre buen dinero y tiempo en casa.",
       "band_p_before": "Caja seca, doble operador, saliendo de El Paso",
-      "band_p_confirm": ", tractos nuevos",
       "band_p_after": " y un horario pensado para que llegues a casa.",
       "band_btn": "Aplica para manejar"
     },
@@ -145,7 +144,6 @@
         {"h": "Caja seca", "p": "Nada de refrigerado ni plataforma."},
         {"h": "Saliendo de El Paso", "p": "Sales de casa y regresas a casa."}
       ],
-      "job_confirm": "Tractos Volvo nuevos",
       "home_h2": "Tiempo en casa",
       "home_p": "Los equipos normalmente hacen dos viajes redondos a la semana y uno la tercera semana. Esa semana más ligera es tu tiempo en casa.",
       "look_h2": "Lo que buscamos",
@@ -167,7 +165,6 @@
       "faq": [
         {"q": "¿Qué tipo de jale es?", "a": "Doble operador, foráneo, caja seca, saliendo de El Paso."},
         {"q": "¿Cómo está el tiempo en casa?", "a": "Los equipos normalmente hacen dos viajes redondos a la semana y uno la tercera semana. Esa semana más ligera es tu tiempo en casa."},
-        {"q": "¿Qué voy a manejar?", "a": "", "a_confirm": "Tractos Volvo nuevos", "a_after": " con caja seca."},
         {"q": "¿Necesito traer compañero?", "a": "No. Trae a tu compañero, o nosotros te asignamos uno."},
         {"q": "¿Cuánta experiencia necesito?", "a": "Mínimo 2 años de experiencia de manejo comprobable, con licencia CDL clase A."},
         {"q": "¿Cómo aplico?", "a": "Dale clic a **Aplica ya**. La solicitud es en línea, por IntelliApp, y se llena desde el celular."}
