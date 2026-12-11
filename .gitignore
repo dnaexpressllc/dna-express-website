@@ -9,7 +9,8 @@ playwright-report/
 .reports/
 .tmp/
 # never commit secrets or local config
-server/config.php
+dna-site/config.php
+dna-site/var/
 .env
 .env.*
 !*.example

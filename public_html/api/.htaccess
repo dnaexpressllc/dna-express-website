@@ -1,0 +1,5 @@
+# Quote-form endpoints: request bodies over 10 KB are refused by Apache before PHP runs (security spec 2.8).
+LimitRequestBody 10240
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store"
+</IfModule>

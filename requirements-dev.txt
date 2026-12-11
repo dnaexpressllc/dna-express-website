@@ -1,0 +1,4 @@
+# Dev only. Used to build public_html/ and to make the font subsets. Never deployed.
+jinja2==3.1.6
+brotli==1.1.0
+fonttools==4.69.1

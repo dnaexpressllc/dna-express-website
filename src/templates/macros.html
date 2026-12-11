@@ -1,0 +1,314 @@
+{#- Shared components. Every icon is inline SVG (Barlow has no arrow or check glyphs) and aria-hidden. -#}
+
+{%- macro icon(name, size=24, cls="") -%}
+<svg class="icon icon--{{ name }} {{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+{%- if name == "arrow" -%}<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif name == "external" -%}<path d="M7 17L17 7M9 7h8v8"/>
+{%- elif name == "both" -%}<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>
+{%- elif name == "check" -%}<path d="M5 12.5l4.5 4.5L19 7.5"/>
+{%- elif name == "menu" -%}<path d="M4 7h16M4 12h16M4 17h16"/>
+{%- elif name == "close" -%}<path d="M6 6l12 12M18 6L6 18"/>
+{%- elif name == "alert" -%}<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>
+{%- elif name == "spinner" -%}<path d="M12 3a9 9 0 1 0 9 9"/>
+{%- endif -%}
+</svg>
+{%- endmacro -%}
+
+{#- "El Paso ↔ X": the arrow is an icon, the meaning is in visually hidden text. -#}
+{%- macro both() -%}{{ icon("both", 20, "icon--inline") }}<span class="vh">{{ t(L.site.to_and_from) }}</span>{%- endmacro -%}
+
+{%- macro apply(label, cls="", size=18) -%}
+<a class="{{ cls }}" href="{{ intelliapp }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t(label) }} {{ t(L.site.newtab) }}">{{ t(label) }}{{ icon("external", size) }}</a>
+{%- endmacro -%}
+
+{%- macro road() -%}
+<div class="road" aria-hidden="true"><div class="road__line"></div></div>
+{%- endmacro -%}
+
+{%- macro header() -%}
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="{{ url('home') }}" aria-label="{{ t(L.site.home_label) }}"><img src="{{ asset('img/dna-logo-color.svg') }}" alt="{{ t(L.site.logo_alt) }}" width="91" height="52"></a>
+    <div class="site-header__right">
+      <nav class="nav" aria-label="{{ t(L.site.nav_label) }}">
+        {%- for key in ["ship", "drive", "about", "contact"] %}
+        <a href="{{ url(key) }}"{% if page_key == key %} aria-current="page"{% endif %}>{{ t(L.site.nav[key]) }}</a>
+        {%- endfor %}
+      </nav>
+      {{ lang_toggle() }}
+      {#- PHONE SLOT (HOLD until Josh adds the DNA line; never the personal number the facts sheet forbids). Uncomment and fill in:
+      <a class="site-header__phone" href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a>
+      -#}
+      <a class="btn btn--quote" href="{{ quote_href }}">{{ t(L.site.quote) }}</a>
+      <a class="menu-btn" href="#menu" aria-controls="menu" data-menu-button><span class="menu-btn__open">{{ icon("menu", 26) }}</span><span class="menu-btn__close">{{ icon("close", 26) }}</span><span class="vh">{{ t(L.site.menu) }}</span></a>
+    </div>
+  </div>
+  <div class="menu-panel" id="menu" data-menu-panel>
+    <nav aria-label="{{ t(L.site.nav_label) }}">
+      {%- for key in ["ship", "drive", "about", "contact"] %}
+      <a class="menu-panel__link" href="{{ url(key) }}"{% if page_key == key %} aria-current="page"{% endif %}>{{ t(L.site.nav[key]) }}</a>
+      {%- endfor %}
+    </nav>
+    {{ lang_toggle("menu-panel__lang") }}
+    <a class="btn btn--quote menu-panel__quote" href="{{ quote_href }}">{{ t(L.site.quote) }}</a>
+  </div>
+</header>
+{%- endmacro -%}
+
+{%- macro lang_toggle(cls="") -%}
+<nav class="lang {{ cls }}" aria-label="{{ t(L.site.lang_label) }}">
+  <a href="{{ alt_en_path }}" lang="en" hreflang="en"{% if lang == "en" %} aria-current="page"{% endif %}>EN</a>
+  <span aria-hidden="true">|</span>
+  <a href="{{ alt_es_path }}" lang="es" hreflang="es"{% if lang == "es" %} aria-current="page"{% endif %}>ES</a>
+</nav>
+{%- endmacro -%}
+
+{%- macro verify_strip(p) -%}
+<section class="verify" aria-label="{{ t(L.site.verify_label) }}">
+  <p class="wrap verify__inner"><b>{{ t(p.verify_ids or L.site.footer.ids) }}</b> <span class="verify__text">{{ t(p.verify_text) }}</span> <a class="verify__link" href="{{ safer }}">{{ t(p.verify_link) }}{{ icon("arrow", 18) }}</a></p>
+</section>
+{%- endmacro -%}
+
+{%- macro footer(slim=False) -%}
+<footer class="site-footer{% if slim %} site-footer--slim{% endif %}">
+  <div class="wrap site-footer__inner">
+  {%- if slim %}
+    <p class="site-footer__slim"><span>{{ t(L.site.footer.legal) }} · {{ t(L.site.footer.ids) }} · <a href="{{ safer }}">{{ t(L.site.footer.verify) }}{{ icon("arrow", 16) }}</a></span> <span class="site-footer__copy">{{ copyright }}</span></p>
+  {%- else %}
+    <img class="site-footer__logo" src="{{ asset('img/dna-logo-white.svg') }}" alt="{{ t(L.site.logo_alt) }}" width="77" height="44" loading="lazy">
+    <div class="site-footer__grid">
+      <p><b>{{ t(L.site.footer.legal) }}</b><br>{{ t(L.site.footer.office) }}<br><a href="mailto:{{ email }}">{{ email }}</a>
+      {#- PHONE SLOT (HOLD until Josh adds the DNA line; never the personal number the facts sheet forbids). Goes under the email:
+      <br><a href="tel:+1XXXXXXXXXX">(XXX) XXX-XXXX</a>
+      -#}
+      </p>
+      <p>{{ t(L.site.footer.ids) }}<br><a class="strong" href="{{ safer }}">{{ t(L.site.footer.verify) }}{{ icon("arrow", 16) }}</a></p>
+      <p>{{ t(L.site.footer.drive) }} {{ icon("arrow", 16, "icon--muted") }} {{ apply(L.site.footer.apply, "strong", 16) }}<br><a href="{{ url('privacy') }}">{{ t(L.site.footer.privacy) }}</a></p>
+    </div>
+    <p class="site-footer__copy site-footer__copy--rule">{{ copyright }}</p>
+  {%- endif %}
+  </div>
+</footer>
+{%- endmacro -%}
+
+{#- ---------------------------------------------------------------- lane map -#}
+{%- set LANE_PATHS = {
+  "socal": ["M289.7 448.9 Q174.2 429.4 80.1 359.6"],
+  "laredo": ["M289.7 448.9 Q373.8 478.2 419.9 554.3"],
+  "tennessee": ["M289.7 448.9 Q440.2 395.6 599.0 379.4", "M599.0 379.4 Q623.6 356.9 656.5 351.6"],
+  "indiana": ["M289.7 448.9 Q479.9 369.8 659.2 268.6"],
+  "illinois": ["M289.7 448.9 Q471.0 353.0 629.7 223.1"],
+  "michigan": ["M289.7 448.9 Q506.9 343.2 704.5 204.3"]
+} -%}
+{%- set LANE_POINTS = {
+  "socal": [[80.1, 359.6]], "laredo": [[419.9, 554.3]], "tennessee": [[599.0, 379.4], [656.5, 351.6]],
+  "indiana": [[659.2, 268.6]], "illinois": [[629.7, 223.1]], "michigan": [[704.5, 204.3]]
+} -%}
+{%- set LABELS = {
+  "socal": {"x": 84, "y": 340, "anchor": "middle"}, "laredo": {"x": 434, "y": 560, "anchor": "start"},
+  "illinois": {"x": 616, "y": 208, "anchor": "end"}, "michigan": {"x": 718, "y": 200, "anchor": "start"},
+  "indiana": {"x": 673, "y": 276, "anchor": "start"}, "tennessee": {"x": 628, "y": 408, "anchor": "middle"}
+} -%}
+{#- Phone callouts (states sheet D): numbered in region-list order. -#}
+{%- set CALLOUTS = {
+  "michigan": [704.5, 204.3, 760, 168], "indiana": [659.2, 268.6, 730, 296], "illinois": [629.7, 223.1, 588, 170],
+  "tennessee": [627, 366, 690, 414], "laredo": [419.9, 554.3, 482, 562], "socal": [80.1, 359.6, 80, 296]
+} -%}
+
+{%- macro map_svg(interactive=False) -%}
+<svg class="lanemap__svg" viewBox="0 0 960 614" role="img" aria-label="{{ t(L.map.aria) }}">
+  <g class="lanes">
+    {%- for rid, paths in LANE_PATHS.items() %}{% for d in paths %}
+    <path class="lane" data-region="{{ rid }}" d="{{ d }}"/>
+    {%- endfor %}{% endfor %}
+  </g>
+  <g class="lane-dashes">
+    {%- for rid, paths in LANE_PATHS.items() %}{% for d in paths %}
+    <path d="{{ d }}"/>
+    {%- endfor %}{% endfor %}
+  </g>
+  <g class="points">
+    {%- for rid, pts in LANE_POINTS.items() %}{% for p in pts %}
+    <circle class="point" data-region="{{ rid }}" cx="{{ p[0] }}" cy="{{ p[1] }}" r="7"/>
+    {%- endfor %}{% endfor %}
+  </g>
+  {%- if interactive %}
+  <g class="hot-rings">
+    {%- for rid, pts in LANE_POINTS.items() %}
+    <circle class="hot-ring" data-region="{{ rid }}" cx="{{ pts[-1][0] if rid != 'tennessee' else pts[0][0] }}" cy="{{ pts[-1][1] if rid != 'tennessee' else pts[0][1] }}" r="22"/>
+    {%- endfor %}
+  </g>
+  {%- endif %}
+  <circle class="hub" cx="289.7" cy="448.9" r="11"/>
+  <g class="labels labels--desk">
+    {%- for r in L.map.regions %}{% set lb = LABELS[r.id] %}
+    <text class="label" data-region="{{ r.id }}" x="{{ lb.x }}" y="{{ lb.y }}" text-anchor="{{ lb.anchor }}">{{ t(r.label) }}</text>
+    {%- endfor %}
+    <text class="label label--hub" x="290" y="486" text-anchor="middle">{{ t(L.map.el_paso) }}</text>
+  </g>
+  <g class="labels labels--phone">
+    {%- if interactive %}
+    {%- for r in L.map.regions %}{% set c = CALLOUTS[r.id] %}
+    <path class="callout-line" d="M{{ c[0] }} {{ c[1] }} L{{ c[2] }} {{ c[3] }}"/>
+    <circle class="callout" data-region="{{ r.id }}" cx="{{ c[2] }}" cy="{{ c[3] }}" r="30"/>
+    <text class="callout-num" x="{{ c[2] }}" y="{{ c[3] + 13 }}" text-anchor="middle">{{ loop.index }}</text>
+    {%- endfor %}
+    {%- endif %}
+    <text class="label label--hub-phone" x="290" y="508" text-anchor="middle">{{ t(L.map.el_paso) }}</text>
+  </g>
+</svg>
+{%- endmacro -%}
+
+{%- macro map_base() -%}
+<img class="lanemap__base" src="{{ asset('img/us-base.svg') }}" alt="" width="960" height="614" loading="lazy" decoding="async">
+{%- endmacro -%}
+
+{%- macro lane_teaser() -%}
+<div class="lanemap lanemap--teaser">{{ map_base() }}{{ map_svg(False) }}</div>
+{%- endmacro -%}
+
+{%- macro lane_map(ask) -%}
+<div class="lanemap lanemap--full" data-lanemap>
+  <div class="lanemap__side">
+    <ul class="lanemap__regions" aria-label="{{ t(L.map.regions_label) }}" data-lanemap-regions hidden>
+      {%- for r in L.map.regions %}
+      <li><button type="button" class="region" aria-pressed="false" data-region="{{ r.id }}"><span class="region__num" aria-hidden="true">{{ loop.index }}</span>{{ t(r.name) }}</button></li>
+      {%- endfor %}
+    </ul>
+    <div class="lanemap__card" aria-live="polite" data-lanemap-card hidden>
+      <p class="lanemap__card-item" data-card="none"><b>{{ t(L.map.card_title) }}</b><span>{{ t(L.map.card_text) }}</span></p>
+      {%- for r in L.map.regions %}
+      <p class="lanemap__card-item" data-card="{{ r.id }}" hidden><b>{{ t(r.name) }}</b><span>{{ t(L.map.el_paso) }} {{ both() }} {{ t(r.dest) }}</span></p>
+      {%- endfor %}
+    </div>
+    <ul class="lanemap__plain" data-lanemap-plain>
+      {%- for r in L.map.regions %}
+      <li><b>{{ t(r.name) }}:</b> {{ t(L.map.el_paso) }} {{ both() }} {{ t(r.dest) }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="lanemap__ask">{{ t(ask) }}</p>
+  </div>
+  <div class="lanemap__map">
+    {{ map_base() }}{{ map_svg(True) }}
+    {%- for r in L.map.regions %}
+    <button type="button" class="hot hot--{{ r.id }}" tabindex="-1" aria-hidden="true" data-region="{{ r.id }}" hidden></button>
+    {%- endfor %}
+  </div>
+</div>
+{%- endmacro -%}
+
+{#- ---------------------------------------------------------------- FAQ -#}
+{%- macro faq(items) -%}
+<div class="faq">
+  {%- for item in items %}
+  <details{% if loop.first %} open{% endif %}>
+    <summary><span>{{ t(item.q) }}</span><span class="faq__pm" aria-hidden="true">+</span></summary>
+    <div class="faq__a"><p>
+      {%- if item.get('a_confirm') -%}
+      {#- [CONFIRM AT LAUNCH] Do not edit here: this answer AND the FAQ schema (JSON-LD) both come from the
+          "a_confirm" / "a_after" entry in src/content/en.json and es.json. If the tractors are not delivered, replace
+          that entry with an approved "a" answer there and rebuild. tools/launch_check.py lists every remaining claim. -#}
+      <span data-confirm-at-launch>{{ t(item.a_confirm) }}</span>{{ t(item.a_after) }}
+      {%- else -%}{{ rich(item.a) }}{%- endif -%}
+    </p></div>
+  </details>
+  {%- endfor %}
+</div>
+{%- endmacro -%}
+
+{#- ---------------------------------------------------------------- quote form -#}
+{%- macro field(pfx, name, label, type="text", max=None, hint=None, optional=False, autocomplete=None, err=None, area=None, pattern=None) -%}
+<div class="field{% if area %} field--{{ area }}{% endif %}">
+  <label for="{{ pfx }}-{{ name }}"><span>{{ t(label) }}{% if optional %} <span class="hint">{{ t(L.form.optional) }}</span>{% endif %}</span>{% if hint %}<span class="hint">{{ t(hint) }}</span>{% endif %}</label>
+  <input id="{{ pfx }}-{{ name }}" name="{{ name }}" type="{{ type }}"{% if max %} maxlength="{{ max }}"{% endif %}{% if not optional %} required{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if type == "email" %} spellcheck="false"{% endif %}{% if pattern %} pattern="{{ pattern }}"{% endif %}{% if err %} data-err="{{ t(err) }}"{% endif %}>
+  <p class="field__err" id="{{ pfx }}-{{ name }}-err" hidden>{{ icon("alert", 18) }}<span></span></p>
+</div>
+{%- endmacro -%}
+
+{%- macro chips(pfx, name, legend, options, err) -%}
+<fieldset class="chips" id="{{ pfx }}-{{ name }}-group" data-err="{{ t(err) }}">
+  <legend>{{ t(legend) }}</legend>
+  <div class="chips__row">
+    {%- for value, label in options %}
+    <label class="chip"><input type="radio" name="{{ name }}" value="{{ value }}"{% if loop.first %} required{% endif %}>{{ t(label) }}</label>
+    {%- endfor %}
+  </div>
+  <p class="field__err" id="{{ pfx }}-{{ name }}-err" hidden>{{ icon("alert", 18) }}<span></span></p>
+</fieldset>
+{%- endmacro -%}
+
+{%- macro quote_form(kind, pfx) -%}
+{%- set F = L.form -%}
+<form class="qform qform--{{ kind }}" id="{{ pfx }}-form" action="/api/quote.php" method="post" aria-label="{{ t(F.aria) }}" data-quote-form
+  data-msg-sending="{{ t(F.sending) }}" data-msg-success="{{ t(F.success) }}" data-msg-failure="{{ t(F.failure) }}" data-msg-rate="{{ t(F.rate) }}">
+  <input type="hidden" name="form" value="{{ kind }}">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="hidden" name="t" value="">
+  <div class="hp" aria-hidden="true"><label for="{{ pfx }}-website">Website</label><input id="{{ pfx }}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="qform__body" data-form-body>
+  {%- if kind == "short" %}
+  <div class="qform__grid qform__grid--short">
+    {{ field(pfx, "company", F.company, max=100, hint=F.max100, autocomplete="organization", err=F.err_company, area="company") }}
+    {{ field(pfx, "name", F.name, max=100, hint=F.max100, autocomplete="name", err=F.err_name, area="name") }}
+    {{ field(pfx, "email", F.email, type="email", max=254, autocomplete="email", err=F.err_email, area="email") }}
+    {{ field(pfx, "pickup", F.pickup, max=80, hint=F.max80, err=F.err_city, area="pickup") }}
+    {{ field(pfx, "delivery", F.delivery, max=80, hint=F.max80, err=F.err_city, area="delivery") }}
+    {{ field(pfx, "phone", F.phone, type="tel", max=25, optional=True, autocomplete="tel", pattern="[0-9+\-\(\)\. ]{0,25}", area="phone") }}
+  </div>
+  {%- else %}
+  <div class="qform__grid">
+    {{ field(pfx, "company", F.company, max=100, hint=F.max100, autocomplete="organization", err=F.err_company) }}
+    {{ field(pfx, "name", F.name, max=100, hint=F.max100, autocomplete="name", err=F.err_name) }}
+    {{ field(pfx, "email", F.email, type="email", max=254, autocomplete="email", err=F.err_email) }}
+    {{ field(pfx, "phone", F.phone, type="tel", max=25, optional=True, autocomplete="tel", pattern="[0-9+\-\(\)\. ]{0,25}") }}
+  </div>
+  {{ chips(pfx, "service", F.service, [("truckload", F.service_truckload), ("consolidation", F.service_consolidation)], F.err_choose) }}
+  <div class="qform__grid qform__grid--3">
+    {{ field(pfx, "pickup", F.pickup, max=80, hint=F.max80, err=F.err_city) }}
+    {{ field(pfx, "delivery", F.delivery, max=80, hint=F.max80, err=F.err_city) }}
+    <div class="field">
+      <label for="{{ pfx }}-ready"><span>{{ t(F.ready) }}</span></label>
+      <input id="{{ pfx }}-ready" name="ready" type="date" data-ready-date>
+    </div>
+  </div>
+  {{ chips(pfx, "often", F.often, [("one-time", F.often_one), ("weekly", F.often_weekly), ("ongoing", F.often_ongoing), ("rfp", F.often_rfp)], F.err_choose) }}
+  <p class="rfp-note" role="note">{{ t(F.rfp_note) }}</p>
+  <div class="qform__grid qform__grid--yn">
+    {{ chips(pfx, "team", F.team, [("yes", F.yes), ("no", F.no)], F.err_choose) }}
+    {{ chips(pfx, "appt", F.appt, [("yes", F.yes), ("no", F.no)], F.err_choose) }}
+  </div>
+  <div class="field">
+    <label for="{{ pfx }}-notes"><span>{{ t(F.notes) }}</span></label>
+    <textarea id="{{ pfx }}-notes" name="notes" maxlength="500" rows="4" aria-describedby="{{ pfx }}-notes-count" data-notes></textarea>
+    <span class="counter" id="{{ pfx }}-notes-count" data-counter>0 / 500</span>
+    <span class="vh" aria-live="polite" data-counter-live></span>
+  </div>
+  {%- endif %}
+  <div class="ts-slot" role="group" aria-label="{{ t(F.security_label) }}" data-turnstile></div>
+  <div class="form-msg form-msg--error" role="alert" data-form-error hidden></div>
+  <noscript><p class="noscript-note">{{ t(F.noscript) }}</p></noscript>
+  <div class="qform__submit">
+    <button type="submit" class="btn btn--primary btn--submit" data-submit><span class="btn__spin">{{ icon("spinner", 20) }}</span><span data-submit-label>{{ t(F.short_submit if kind == "short" else F.full_submit) }}</span></button>
+    {%- if kind == "short" %}
+    <p class="qform__note">{{ t(F.short_note) }}</p>
+    {%- endif %}
+  </div>
+  </div>
+  <div class="form-msg form-msg--success" role="status" tabindex="-1" data-form-success hidden>{{ icon("check", 24) }}<span>{{ t(F.success) }}</span></div>
+</form>
+{%- endmacro -%}
+
+{#- ---------------------------------------------------------------- misc -#}
+{%- macro steps(items, cls="") -%}
+<ol class="steps {{ cls }}">
+  {%- for s in items %}
+  <li><span class="steps__num" aria-hidden="true">{{ loop.index }}</span><span class="steps__text"><b>{{ t(s.h) }}</b> <span>{{ t(s.p) }}</span></span></li>
+  {%- endfor %}
+</ol>
+{%- endmacro -%}
+
+{%- macro photo_slot(cls) -%}
+{#- Photo slot (spec section 7): empty = asphalt panel with a white centre line. To add a real DNA photo, put an
+    <img src="..." alt="(real alt text)" width=".." height=".."> inside this div; object-fit fills the same box. -#}
+<div class="photo-slot {{ cls }}" data-picture-slot aria-hidden="true"></div>
+{%- endmacro -%}

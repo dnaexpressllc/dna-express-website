@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--contact">
+  <div class="wrap hero__inner hero__inner--contact">
+    <h1 class="h-hero">{{ t(p.h1) }}</h1>
+  </div>
+  {{ m.road() }}
+</section>
+
+<section class="section">
+  <div class="wrap wrap--880 prose">
+    <p class="prose__updated">{{ t(p.updated) | replace("{date}", privacy_date) }}</p>
+    {%- for s in p.sections %}
+    <h2>{{ t(s.h) }}</h2>
+    {%- for para in s.p %}
+    <p>{{ t(para) }}</p>
+    {%- endfor %}
+    {%- endfor %}
+  </div>
+</section>
+{% endblock %}

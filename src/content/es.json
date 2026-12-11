@@ -1,0 +1,232 @@
+{
+  "lang": "es",
+  "site": {
+    "skip": "TODO-ES:Skip to content",
+    "home_label": "DNA Express, inicio",
+    "logo_alt": "DNA Express",
+    "nav_label": "TODO-ES:Main",
+    "lang_label": "TODO-ES:Language",
+    "nav": {"ship": "Fletes", "drive": "Operadores", "about": "Nosotros", "contact": "Contacto"},
+    "quote": "Cotizar",
+    "menu": "Menú",
+    "newtab": "(abre IntelliApp en una pestaña nueva)",
+    "to_and_from": "ida y vuelta",
+    "verify_label": "Verifique a DNA Express",
+    "footer": {
+      "legal": "DNA Express LLC",
+      "office": "Oficina: 13770 Nayarit Dr, El Paso, TX 79928",
+      "ids": "USDOT 7558013 · MC-65572040",
+      "verify": "Verifíquenos en FMCSA SAFER",
+      "drive": "¿Eres operador?",
+      "apply": "Aplica aquí",
+      "privacy": "Privacidad",
+      "copyright": "© {year} DNA Express LLC"
+    }
+  },
+  "form": {
+    "aria": "Pedir cotización",
+    "company": "Empresa", "name": "Nombre", "email": "Correo", "phone": "Celular o teléfono", "optional": "(opcional)",
+    "pickup": "Ciudad y estado de recolección", "delivery": "Ciudad y estado de entrega",
+    "max100": "100 máx.", "max80": "80 máx.",
+    "service": "Servicio", "service_truckload": "Carga completa", "service_consolidation": "Recolección y consolidación en El Paso",
+    "ready": "¿Cuándo está lista la carga?",
+    "often": "¿Cada cuánto?", "often_one": "Un solo viaje", "often_weekly": "Semanal", "often_ongoing": "Constante", "often_rfp": "Tengo una licitación (RFP)",
+    "rfp_note": "Mande el archivo de su licitación a sales@dnaexpressllc.com. Este sitio no recibe archivos.",
+    "team": "¿Necesita doble operador?", "appt": "¿Requiere cita?", "yes": "Sí", "no": "No",
+    "notes": "¿Algo más que debamos saber?",
+    "security_label": "Verificación de seguridad",
+    "noscript": "TODO-ES:This form needs JavaScript. You can also email your lane to sales@dnaexpressllc.com.",
+    "sending": "TODO-ES:Sending…",
+    "err_company": "TODO-ES:Enter your company name.",
+    "err_name": "TODO-ES:Enter your name.",
+    "err_email": "TODO-ES:Enter an email address, like name@company.com.",
+    "err_city": "TODO-ES:Enter a city and state, like El Paso, TX.",
+    "err_choose": "TODO-ES:Choose one.",
+    "success": "Gracias. Su solicitud ya le llegó a nuestro equipo en sales@dnaexpressllc.com. Una persona le va a contestar.",
+    "failure": "TODO-ES:Something went wrong. Email [[sales@dnaexpressllc.com]].",
+    "rate": "TODO-ES:Too many requests. Try again later or [[email us]].",
+    "short_submit": "Pedir cotización",
+    "short_note": "Cada solicitud la contesta una persona de nuestro equipo. No mandamos precios automáticos.",
+    "full_submit": "Enviar solicitud"
+  },
+  "map": {
+    "aria": "Mapa de rutas: El Paso a Michigan, Indiana, Illinois, Tennessee, Laredo y el sur de California",
+    "regions_label": "TODO-ES:Regions",
+    "el_paso": "El Paso",
+    "card_title": "A dónde vamos.",
+    "card_text": "Seleccione una región.",
+    "regions": [
+      {"id": "michigan", "name": "Michigan (área de Detroit)", "label": "Michigan", "dest": "el área de Detroit."},
+      {"id": "indiana", "name": "Indiana", "label": "Indiana", "dest": "Indianápolis."},
+      {"id": "illinois", "name": "Illinois", "label": "Illinois", "dest": "Chicago."},
+      {"id": "tennessee", "name": "Tennessee", "label": "Tennessee", "dest": "Memphis y el área de Nashville."},
+      {"id": "laredo", "name": "Laredo", "label": "Laredo", "dest": "la frontera en Laredo."},
+      {"id": "socal", "name": "Sur de California", "label": "Sur de California", "dest": "el área de Los Ángeles."}
+    ]
+  },
+  "week": {"w": "Semana", "two": "2 viajes redondos", "one": "1 viaje + casa", "one_short": "1 viaje + casa"},
+  "pages": {
+    "home": {
+      "title": "DNA Express | Caja seca con doble operador desde El Paso, TX",
+      "description": "Fletes de carga completa en caja seca con doble operador, y recolección y consolidación en El Paso y Santa Teresa. Una familia con cinco generaciones en el transporte. USDOT 7558013 · MC-65572040.",
+      "h1": ["Caja seca con", "doble operador,", "desde El Paso."],
+      "sub": "Cinco generaciones en el transporte de carga.",
+      "lead": "DNA Express mueve fletes de carga completa entre El Paso y el Medio Oeste, Tennessee, Laredo y el sur de California, con doble operador y con tecnología que mantiene al tanto a nuestros clientes, a nuestros operadores y a nuestra gente.",
+      "ship": "Mueva su flete con DNA",
+      "drive": "Maneja con DNA",
+      "verify_ids": "USDOT 7558013 · MC-65572040.",
+      "verify_text": "Transportista de carga autorizado.",
+      "verify_link": "Verifíquenos en FMCSA SAFER",
+      "why_h2": "Por qué DNA",
+      "why": [
+        {"h": "Cinco generaciones en el transporte.", "p": "El transporte de carga es el oficio de nuestra familia. En los últimos 20 años hemos levantado empresas de transporte, agencias de carga (brokerages) y almacenes. En DNA Express toda esa experiencia trabaja para su flete."},
+        {"h": "Aquí en El Paso.", "p": "Nuestra oficina está en Nayarit Drive, y recolectamos y consolidamos carga en todo El Paso y Santa Teresa."},
+        {"h": "Tecnología al servicio de la gente.", "p": "Usamos la tecnología para tres grupos: clientes que quieren respuestas claras, operadores que quieren un horario justo y empleados que quieren menos papeleo."}
+      ],
+      "haul_h2": "Lo que movemos",
+      "haul": [
+        {"h": "Carga completa en caja seca, con doble operador", "p": "Fletes foráneos en caja seca con doble operador, de El Paso al Medio Oeste, Tennessee, Laredo y el sur de California, y de regreso.", "link": "Ver rutas", "href": "ship#lanes"},
+        {"h": "Recolección y consolidación en El Paso y Santa Teresa", "p": "Recolección local y consolidación de carga para empresas que mueven mercancía por El Paso.", "link": "Cómo funciona", "href": "ship#how"}
+      ],
+      "lanes_h2": "A dónde vamos.",
+      "lanes_regions": "Michigan · Indiana · Illinois · Tennessee · Laredo · Sur de California.",
+      "lanes_link": "Ver el mapa de rutas",
+      "quote_h2": "¿Necesita un tráiler? Díganos la ruta.",
+      "band_h2": "Un equilibrio entre buen dinero y tiempo en casa.",
+      "band_p_before": "Caja seca, doble operador, saliendo de El Paso",
+      "band_p_confirm": ", tractos nuevos",
+      "band_p_after": " y un horario pensado para que llegues a casa.",
+      "band_btn": "Aplica para manejar"
+    },
+    "ship": {
+      "title": "Mueva su flete con DNA Express | Caja seca, doble operador y consolidación en El Paso",
+      "description": "Carga completa en caja seca con doble operador entre El Paso y el Medio Oeste, Tennessee, Laredo y el sur de California, más recolección y consolidación en El Paso y Santa Teresa.",
+      "h1": "Caja seca con doble operador de El Paso al Medio Oeste, Tennessee, Laredo y el sur de California, y de regreso.",
+      "lead": "Con una sola llamada queda: recolección local y consolidación en El Paso y Santa Teresa, y carga completa con doble operador en las rutas que usted necesita.",
+      "services": [
+        {"h": "Carga completa en caja seca, con doble operador", "p": "Dos operadores por tracto para que el flete no se detenga en rutas largas. Foráneo, caja seca, con base en El Paso."},
+        {"h": "Recolección y consolidación en El Paso y Santa Teresa", "p": "Recolectamos con sus proveedores en El Paso y Santa Teresa y consolidamos la mercancía en cargas completas."}
+      ],
+      "lanes_h2": "A dónde vamos.",
+      "lanes_hint": "Seleccione una región.",
+      "lanes_ask": "¿Su ruta no aparece? Pregúntenos. Cotizamos por ruta.",
+      "how_h2": "Cómo trabajamos",
+      "how": [
+        {"h": "Mándenos su ruta.", "p": "Use el formulario o escriba a sales@dnaexpressllc.com. Las licitaciones (RFP) se reciben por correo."},
+        {"h": "Le llamamos.", "p": "Una persona de nuestro equipo revisa la ruta y le contesta con una cotización."},
+        {"h": "Denos de alta.", "p": "Le mandamos nuestro paquete de transportista para su proceso de alta."},
+        {"h": "Primer viaje.", "p": "Despachamos, le mantenemos al tanto y entregamos."}
+      ],
+      "verify_h2": "Verifíquenos antes de contratarnos.",
+      "verify_ids": "USDOT 7558013 · MC-65572040",
+      "verify_text": " · Transportista de carga autorizado, interestatal.",
+      "verify_btn": "Ver nuestro registro en FMCSA SAFER",
+      "faq_h2": "Preguntas frecuentes",
+      "faq": [
+        {"q": "¿Cómo pido una cotización?", "a": "Mándenos las ciudades de recolección y entrega, cuándo está lista la carga y cada cuánto se mueve, o envíe su licitación (RFP) a sales@dnaexpressllc.com. Una persona de nuestro equipo la revisa y le contesta. No publicamos tarifas porque cada ruta se cotiza aparte."},
+        {"q": "¿Cómo verifico que DNA Express es un transportista autorizado?", "a": "Búsquenos en FMCSA SAFER con el USDOT 7558013 o el MC-65572040. El enlace está en cada página."},
+        {"q": "¿Qué equipo manejan?", "a": "Caja seca con doble operador."},
+        {"q": "¿Hacen recolección y consolidación en El Paso?", "a": "Sí. Recolectamos en todo El Paso y Santa Teresa y consolidamos el flete en cargas completas."},
+        {"q": "¿Qué rutas cubren?", "a": "De El Paso hacia y desde Michigan, Indiana, Illinois, Tennessee, Laredo y el sur de California. Pregúntenos por otras."},
+        {"q": "¿Cómo damos de alta a DNA Express como transportista?", "a": "Pida nuestro paquete de transportista a sales@dnaexpressllc.com. Los datos del seguro se entregan durante el alta."},
+        {"q": "¿Les puedo mandar una licitación (RFP)?", "a": "Sí. Mándela a sales@dnaexpressllc.com con el nombre de su empresa y las rutas en el asunto."}
+      ],
+      "quote_h2": "Pedir cotización"
+    },
+    "drive": {
+      "title": "Maneja con DNA Express | Jale de doble operador en caja seca desde El Paso",
+      "description": "Jale para operadores con licencia CDL-A: caja seca, doble operador, foráneo, saliendo de El Paso, con un equilibrio entre buen dinero y tiempo en casa. Aplica en línea.",
+      "h1": "Un equilibrio entre buen dinero y tiempo en casa.",
+      "lead": "Caja seca, foráneo, doble operador, saliendo de El Paso, con una familia de traileros de cinco generaciones que sabe lo que necesita un operador.",
+      "apply": "Aplica ya",
+      "job_h2": "El jale",
+      "job": [
+        {"h": "Doble operador", "p": "Dos operadores, un tracto, rutas largas para que las llantas no paren."},
+        {"h": "Caja seca", "p": "Nada de refrigerado ni plataforma."},
+        {"h": "Saliendo de El Paso", "p": "Sales de casa y regresas a casa."}
+      ],
+      "job_confirm": "Tractos Volvo nuevos",
+      "home_h2": "Tiempo en casa",
+      "home_p": "Los equipos normalmente hacen dos viajes redondos a la semana y uno la tercera semana. Esa semana más ligera es tu tiempo en casa.",
+      "look_h2": "Lo que buscamos",
+      "look": [
+        "Licencia CDL clase A vigente",
+        "Mínimo 2 años de experiencia de manejo comprobable",
+        "Ganas de trabajar en equipo. Trae a tu compañero, o nosotros te asignamos uno.",
+        "Pasar las pruebas de drogas y alcohol del DOT y una revisión de antecedentes"
+      ],
+      "safety_label": "Seguridad:",
+      "safety": "tenemos un programa de pruebas de drogas y alcohol del DOT administrado por un tercero, y los expedientes de los operadores los llevamos aquí mismo en la empresa.",
+      "apply_h2": "Cómo aplicar",
+      "steps": [
+        {"h": "Aplica en línea.", "p": "La solicitud se llena en unos minutos desde tu celular."},
+        {"h": "Te llamamos.", "p": "Un reclutador revisa tu solicitud y te regresa la llamada."},
+        {"h": "Orientación.", "p": "Papeleo, pruebas y tu primer despacho."}
+      ],
+      "faq_h2": "Preguntas frecuentes",
+      "faq": [
+        {"q": "¿Qué tipo de jale es?", "a": "Doble operador, foráneo, caja seca, saliendo de El Paso."},
+        {"q": "¿Cómo está el tiempo en casa?", "a": "Los equipos normalmente hacen dos viajes redondos a la semana y uno la tercera semana. Esa semana más ligera es tu tiempo en casa."},
+        {"q": "¿Qué voy a manejar?", "a": "", "a_confirm": "Tractos Volvo nuevos", "a_after": " con caja seca."},
+        {"q": "¿Necesito traer compañero?", "a": "No. Trae a tu compañero, o nosotros te asignamos uno."},
+        {"q": "¿Cuánta experiencia necesito?", "a": "Mínimo 2 años de experiencia de manejo comprobable, con licencia CDL clase A."},
+        {"q": "¿Cómo aplico?", "a": "Dale clic a **Aplica ya**. La solicitud es en línea, por IntelliApp, y se llena desde el celular."}
+      ],
+      "band_h2": "Un equilibrio entre buen dinero y tiempo en casa."
+    },
+    "about": {
+      "title": "Sobre DNA Express | Cinco generaciones en el transporte de carga, El Paso, TX",
+      "description": "DNA Express es una familia con cinco generaciones en el transporte de carga y 20 años levantando empresas de transporte, agencias de carga y almacenes.",
+      "h1": "El transporte lo traemos en el ADN.",
+      "sub": "Cinco generaciones en el transporte, con la tecnología de hoy.",
+      "story_h2": "Nuestra historia",
+      "story": [
+        "El transporte de carga es el oficio de nuestra familia. Somos la quinta generación que se gana la vida moviendo fletes.",
+        "En los últimos 20 años hemos levantado empresas de transporte, agencias de carga y almacenes. Hemos visto lo que funciona: flete que llega cuando debe, operadores que llegan a casa y oficinas que no viven enterradas en papeleo. También hemos visto lo que no.",
+        "DNA Express es donde ponemos esa experiencia a trabajar. Estamos en El Paso, movemos caja seca con doble operador al Medio Oeste, Tennessee, Laredo y el sur de California, y recolectamos y consolidamos carga en todo El Paso y Santa Teresa."
+      ],
+      "tech_h2": "Tecnología al servicio de la gente",
+      "tech": [
+        {"h": "Para nuestros clientes", "p": "Respuestas claras. Cotizaciones de una persona y avisos claros mientras su flete va en camino."},
+        {"h": "Para nuestros operadores", "p": "Un horario justo y parejo, para que el equilibrio entre buen dinero y tiempo en casa de veras se cumpla."},
+        {"h": "Para nuestra gente en la oficina", "p": "Menos papeleo y más tiempo para el trabajo que importa."}
+      ],
+      "visit_h2": "Visítenos",
+      "visit": "Nuestra oficina está en **13770 Nayarit Dr, El Paso, TX 79928**. Los clientes son bienvenidos. Escríbanos antes a sales@dnaexpressllc.com para asegurarnos de estar ahí."
+    },
+    "contact": {
+      "title": "Contacto DNA Express | El Paso, TX",
+      "description": "Pida una cotización o comuníquese con DNA Express en El Paso. sales@dnaexpressllc.com · 13770 Nayarit Dr, El Paso, TX 79928.",
+      "h1": "Hable con DNA Express.",
+      "email_label": "Correo",
+      "office_label": "Oficina",
+      "office": ["13770 Nayarit Dr", "El Paso, TX 79928"],
+      "phone_label": "Teléfono",
+      "drivers": "¿Eres operador?",
+      "apply": "Aplica para manejar",
+      "quote_h2": "Pedir cotización"
+    },
+    "privacy": {
+      "title": "Privacidad | DNA Express",
+      "description": "Qué datos recoge el formulario de cotización de DNA Express y a dónde van.",
+      "h1": "Privacidad",
+      "updated": "Última actualización: {date}",
+      "sections": [
+        {"h": "Qué recoge el formulario de cotización", "p": ["Cuando usted manda una solicitud de cotización, el formulario recoge lo que usted escribe: empresa, nombre, correo, teléfono (si lo da), ciudad y estado de recolección y de entrega y, en el formulario completo, el servicio, cuándo está lista la carga, cada cuánto se mueve, si necesita doble operador o cita, y sus notas. El sitio no recibe archivos."]},
+        {"h": "A dónde va", "p": ["Cada solicitud se convierte en un correo de texto simple a la bandeja de ventas de DNA Express, sales@dnaexpressllc.com, donde una persona de nuestro equipo la lee y le contesta. El sitio no guarda una base de datos de solicitudes y no las vende ni las comparte. Ningún sistema automático lee ni contesta su solicitud."]},
+        {"h": "Verificación contra robots", "p": ["Para evitar el correo basura, el formulario usa Cloudflare Turnstile, una verificación contra robots de Cloudflare. Puede hacer una revisión corta en su navegador cuando usted usa el formulario. Esa revisión se rige por la política de privacidad de Cloudflare."]},
+        {"h": "Cookies y rastreo", "p": ["Este sitio no usa cookies ni scripts de publicidad o de rastreo."]},
+        {"h": "Registros contra abuso", "p": ["Para evitar abusos, el servidor guarda un registro corto de los intentos de envío: la hora, una versión cifrada (hash) de su dirección IP y si la solicitud se aceptó. El registro nunca contiene lo que usted escribió. Se borra a los 30 días. Un conteo aparte de los intentos recientes de cada dirección IP cifrada se borra después de una hora sin actividad. Nuestro proveedor de hospedaje también puede guardar registros normales de acceso al servidor."]},
+        {"h": "Solicitudes de operadores", "p": ["Este sitio no recibe solicitudes de empleo de operadores. Los botones para aplicar abren IntelliApp, un servicio aparte con sus propios términos de privacidad."]},
+        {"h": "Pídanos borrar su información", "p": ["Para saber qué datos tenemos de usted, o para que borremos su solicitud de cotización de nuestra bandeja, escriba a sales@dnaexpressllc.com con el asunto \"Solicitud de privacidad\"."]}
+      ]
+    },
+    "404": {
+      "title": "TODO-ES:Page not found | DNA Express",
+      "description": "Esta página no existe.",
+      "label": "404",
+      "h1": "Esta página no existe.",
+      "text": "Vaya a [Fletes](ship), [Operadores](drive) o a la [página de inicio](home)."
+    }
+  }
+}

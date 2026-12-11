@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block main %}
+{%- set p = page %}
+<section class="hero hero--intro">
+  <div class="wrap hero__inner">
+    <h1 class="h-intro">{{ t(p.h1) }}</h1>
+    <p class="hero__lead">{{ t(p.lead) }}</p>
+  </div>
+  {{ m.road() }}
+</section>
+
+<section class="section" id="services">
+  <div class="wrap grid grid--services">
+    {%- for s in p.services %}
+    <div class="tick-item"><div class="tick" aria-hidden="true"></div><h2 class="h-card">{{ t(s.h) }}</h2><p class="p-18">{{ t(s.p) }}</p></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section section--grey" id="lanes">
+  <div class="wrap stack-32">
+    <div class="stack-6">
+      <h2 class="h2">{{ t(p.lanes_h2) }}</h2>
+      <p class="section-hint">{{ t(p.lanes_hint) }}</p>
+    </div>
+    {{ m.lane_map(p.lanes_ask) }}
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap stack-40">
+    <h2 class="h2">{{ t(p.how_h2) }}</h2>
+    {{ m.steps(p.how, "steps--grid") }}
+  </div>
+</section>
+
+<section class="verify-block">
+  <div class="wrap verify-block__inner">
+    <div class="stack-10">
+      <h2 class="h2 h2--40">{{ t(p.verify_h2) }}</h2>
+      <p class="p-18"><b>{{ t(p.verify_ids) }}</b>{{ t(p.verify_text) }}</p>
+    </div>
+    <a class="btn btn--outline" href="{{ safer }}">{{ t(p.verify_btn) }}{{ m.icon("arrow", 18) }}</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap--880 stack-28">
+    <h2 class="h2">{{ t(p.faq_h2) }}</h2>
+    {{ m.faq(p.faq) }}
+  </div>
+</section>
+
+<section class="section section--grey" id="quote">
+  <div class="wrap stack-32">
+    <h2 class="h2">{{ t(p.quote_h2) }}</h2>
+    {{ m.quote_form("full", "s") }}
+  </div>
+</section>
+{% endblock %}
