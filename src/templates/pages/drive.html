@@ -20,8 +20,6 @@
       {%- for j in p.job %}
       <li class="tick-item"><div class="tick" aria-hidden="true"></div><b class="item-title">{{ t(j.h) }}</b><span>{{ t(j.p) }}</span></li>
       {%- endfor %}
-      <!-- [CONFIRM AT LAUNCH] "New Volvo tractors": remove this whole <li> if the tractors are not delivered by launch. -->
-      <li class="tick-item" data-confirm-at-launch><div class="tick" aria-hidden="true"></div><b class="item-title">{{ t(p.job_confirm) }}</b></li>
     </ul>
   </div>
 </section>
