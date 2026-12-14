@@ -313,6 +313,8 @@ main:focus { outline: none; }
 .story__text { flex: 1 1 520px; min-width: 0; }
 .story__first { font-size: 20px; line-height: 1.6; font-weight: 500; }
 .story .p-18 { line-height: 1.7; }
+.section--banner { padding-top: 0; }
+.about-banner { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
 .visit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
 .visit__text { flex: 1 1 560px; min-width: 0; }
 

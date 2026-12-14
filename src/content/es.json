@@ -81,7 +81,7 @@
       "why": [
         {"h": "Cinco generaciones en el transporte.", "p": "El transporte de carga es el oficio de nuestra familia. En los últimos 20 años hemos levantado empresas de transporte, agencias de carga (brokerages) y almacenes. En DNA Express toda esa experiencia trabaja para su flete."},
         {"h": "Aquí en El Paso.", "p": "Nuestra oficina está en Nayarit Drive, y recolectamos y consolidamos carga en todo El Paso y Santa Teresa."},
-        {"h": "Tecnología al servicio de la gente.", "p": "Usamos la tecnología para tres grupos: clientes que quieren respuestas claras, operadores que quieren un horario justo y empleados que quieren menos papeleo."}
+        {"h": "Tecnología al servicio de la gente.", "p": "Usamos la tecnología para tres grupos: clientes que quieren respuestas claras, operadores que quieren un horario justo y empleados que quieren menos papeleo. Monitoreamos cada tracto en tiempo real y le avisamos antes de que tenga que preguntar."}
       ],
       "haul_h2": "Lo que movemos",
       "haul": [
@@ -105,7 +105,9 @@
       "lead": "Con una sola llamada queda: recolección local y consolidación en El Paso y Santa Teresa, y carga completa con doble operador en las rutas que usted necesita.",
       "services": [
         {"h": "Carga completa en caja seca, con doble operador", "p": "Dos operadores por tracto para que el flete no se detenga en rutas largas. Foráneo, caja seca, con base en El Paso."},
-        {"h": "Recolección y consolidación en El Paso y Santa Teresa", "p": "Recolectamos con sus proveedores en El Paso y Santa Teresa y consolidamos la mercancía en cargas completas."}
+        {"h": "Recolección y consolidación en El Paso y Santa Teresa", "p": "Recolectamos con sus proveedores en El Paso y Santa Teresa y consolidamos la mercancía en cargas completas."},
+        {"h": "Cajas en drop", "p": "Le dejamos una caja en su andén para que cargue en su propio horario, y pasamos por ella cuando esté lista."},
+        {"h": "Le avisamos antes de que pregunte", "p": "Los avisos de recolección, la hora estimada de llegada en el trayecto y la entrega le llegan por el medio que su equipo necesite, y una persona de nuestro equipo interviene en cuanto algo cambia."}
       ],
       "lanes_h2": "A dónde vamos.",
       "lanes_hint": "Seleccione una región.",
@@ -115,7 +117,7 @@
         {"h": "Mándenos su ruta.", "p": "Use el formulario o escriba a sales@dnaexpressllc.com. Las licitaciones (RFP) se reciben por correo."},
         {"h": "Le llamamos.", "p": "Una persona de nuestro equipo revisa la ruta y le contesta con una cotización."},
         {"h": "Denos de alta.", "p": "Le mandamos nuestro paquete de transportista para su proceso de alta."},
-        {"h": "Primer viaje.", "p": "Despachamos, le mantenemos al tanto y entregamos."}
+        {"h": "Primer viaje.", "p": "Despachamos, monitoreamos cada tracto en tiempo real con Samsara y entregamos."}
       ],
       "verify_h2": "Verifíquenos antes de contratarnos.",
       "verify_ids": "USDOT 7558013 · MC-65572040",
@@ -126,6 +128,8 @@
         {"q": "¿Cómo pido una cotización?", "a": "Mándenos las ciudades de recolección y entrega, cuándo está lista la carga y cada cuánto se mueve, o envíe su licitación (RFP) a sales@dnaexpressllc.com. Una persona de nuestro equipo la revisa y le contesta. No publicamos tarifas porque cada ruta se cotiza aparte."},
         {"q": "¿Cómo verifico que DNA Express es un transportista autorizado?", "a": "Búsquenos en FMCSA SAFER con el USDOT 7558013 o el MC-65572040. El enlace está en cada página."},
         {"q": "¿Qué equipo manejan?", "a": "Caja seca con doble operador."},
+        {"q": "¿Manejan cajas en drop?", "a": "Sí. Dejamos cajas en sus instalaciones para que cargue o descargue en su propio horario."},
+        {"q": "¿Cómo sé dónde va mi flete?", "a": "Todos los tractos de DNA traen Samsara. Le mandamos avisos sin que los pida en la recolección, en el trayecto y en la entrega, por correo, mensaje de texto, enlace de rastreo o su propia plataforma de visibilidad, lo que use su equipo."},
         {"q": "¿Hacen recolección y consolidación en El Paso?", "a": "Sí. Recolectamos en todo El Paso y Santa Teresa y consolidamos el flete en cargas completas."},
         {"q": "¿Qué rutas cubren?", "a": "De El Paso hacia y desde Michigan, Indiana, Illinois, Tennessee, Laredo y el sur de California. Pregúntenos por otras."},
         {"q": "¿Cómo damos de alta a DNA Express como transportista?", "a": "Pida nuestro paquete de transportista a sales@dnaexpressllc.com. Los datos del seguro se entregan durante el alta."},
@@ -179,6 +183,7 @@
       "description": "DNA Express es una familia con cinco generaciones en el transporte de carga y 20 años levantando empresas de transporte, agencias de carga y almacenes.",
       "h1": "El transporte lo traemos en el ADN.",
       "sub": "Cinco generaciones en el transporte, con la tecnología de hoy.",
+      "banner_alt": "DNA Express: un tráiler rojo con su caja, envuelta en una hélice de ADN hecha de carretera.",
       "story_h2": "Nuestra historia",
       "story": [
         "El transporte de carga es el oficio de nuestra familia. Somos la quinta generación que se gana la vida moviendo fletes.",
