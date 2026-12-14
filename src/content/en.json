@@ -81,7 +81,7 @@
       "why": [
         {"h": "Five generations of trucking.", "p": "Trucking is our family's trade. Over the last 20 years we've built trucking companies, brokerages and warehouses. DNA Express puts all of it to work on your freight."},
         {"h": "Based in El Paso.", "p": "Our office is on Nayarit Drive, and we pick up and consolidate freight across El Paso and Santa Teresa."},
-        {"h": "Technology that serves people.", "p": "We use technology for three groups: customers who want straight answers, drivers who want a fair schedule, and employees who want less paperwork."}
+        {"h": "Technology that serves people.", "p": "We use technology for three groups: customers who want straight answers, drivers who want a fair schedule, and employees who want less paperwork. We track every truck in real time and update you before you have to ask."}
       ],
       "haul_h2": "What we haul",
       "haul": [
@@ -105,7 +105,9 @@
       "lead": "One call covers it: local pickups and consolidation in El Paso and Santa Teresa, and team truckload on the lanes that matter to you.",
       "services": [
         {"h": "Team dry van truckload", "p": "Two drivers per truck keep freight moving on long lanes. Over-the-road, dry van, based in El Paso."},
-        {"h": "El Paso & Santa Teresa pickups and consolidation", "p": "We pick up at your suppliers across El Paso and Santa Teresa and consolidate the freight into full loads."}
+        {"h": "El Paso & Santa Teresa pickups and consolidation", "p": "We pick up at your suppliers across El Paso and Santa Teresa and consolidate the freight into full loads."},
+        {"h": "Drop trailers", "p": "We drop a trailer at your dock so you load on your schedule, then pick it up when it's ready."},
+        {"h": "Updates before you ask", "p": "Pickup, in-transit ETA and delivery updates reach you the way your team needs them, and a person steps in the moment anything changes."}
       ],
       "lanes_h2": "Where we run.",
       "lanes_hint": "Tap a region.",
@@ -115,7 +117,7 @@
         {"h": "Send your lane.", "p": "Use the form, or email sales@dnaexpressllc.com. RFPs welcome by email."},
         {"h": "We call you.", "p": "A person on our team reviews the lane and gets back to you with a quote."},
         {"h": "Set us up.", "p": "We send our carrier packet for your onboarding."},
-        {"h": "First load.", "p": "We dispatch, keep you updated, and deliver."}
+        {"h": "First load.", "p": "We dispatch, track every truck in real time with Samsara, and deliver."}
       ],
       "verify_h2": "Check us before you book us.",
       "verify_ids": "USDOT 7558013 · MC-65572040",
@@ -126,6 +128,8 @@
         {"q": "How do I get a quote?", "a": "Send the pickup and delivery cities, the ready date and how often the freight moves, or email your RFP to sales@dnaexpressllc.com. A person on our team reviews it and gets back to you. We don't publish rates because every lane is priced on its own."},
         {"q": "How do I check that DNA Express is a licensed carrier?", "a": "Look us up on FMCSA SAFER under USDOT 7558013 or MC-65572040. The link is on every page."},
         {"q": "What equipment do you run?", "a": "Dry van trailers with team drivers."},
+        {"q": "Do you offer drop trailers?", "a": "Yes. We drop trailers at your facility so you can load or unload on your own schedule."},
+        {"q": "How will I know where my freight is?", "a": "Every DNA truck runs Samsara. You get proactive updates at pickup, in transit and at delivery, by email, text, a tracking link or your own visibility platform, whichever your team uses."},
         {"q": "Do you handle pickups and consolidation in El Paso?", "a": "Yes. We pick up across El Paso and Santa Teresa and consolidate freight into full loads."},
         {"q": "What lanes do you run?", "a": "El Paso to and from Michigan, Indiana, Illinois, Tennessee, Laredo and Southern California. Ask about others."},
         {"q": "How do I set DNA Express up as a carrier?", "a": "Request our carrier packet at sales@dnaexpressllc.com. Insurance details are provided during setup."},
@@ -179,6 +183,7 @@
       "description": "DNA Express is run by the 5th generation in trucking, with 20 years of building trucking companies, brokerages and warehouses.",
       "h1": "Trucking is in our DNA.",
       "sub": "The 5th generation in trucking, running on today's technology.",
+      "banner_alt": "DNA Express: a red semi-truck pulling a trailer wrapped in a DNA helix made of road.",
       "story_h2": "Our story",
       "story": [
         "Trucking is our family's trade. We're the fifth generation to make a living moving freight.",
